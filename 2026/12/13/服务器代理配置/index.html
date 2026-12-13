@@ -1,0 +1,2282 @@
+
+<!DOCTYPE html><html lang="zh-CN">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="hexo-theme" content="https://github.com/xaoxuu/hexo-theme-stellar/tree/1.38.0" theme-name="Stellar" theme-version="1.38.0">
+  
+  
+  <meta name="generator" content="Hexo 8.1.2">
+  <meta http-equiv='x-dns-prefetch-control' content='on' />
+  <link rel="preconnect" href="https://gcore.jsdelivr.net" crossorigin><link rel="preconnect" href="https://unpkg.com" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin><link rel="preconnect" href="https://cdn.bootcdn.net" crossorigin>
+  <meta name="renderer" content="webkit">
+  <meta name="force-rendering" content="webkit">
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1">
+  <meta name="HandheldFriendly" content="True" >
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000">
+  <meta name="theme-color" content="#f9fafb">
+  <title>服务器代理配置 - wh-DuD</title>
+
+  <meta name="description" content="记录在Linux云服务器安装代理">
+<meta property="og:type" content="article">
+<meta property="og:title" content="服务器代理配置">
+<meta property="og:url" content="http://example.com/2026/12/13/%E6%9C%8D%E5%8A%A1%E5%99%A8%E4%BB%A3%E7%90%86%E9%85%8D%E7%BD%AE/">
+<meta property="og:site_name" content="服务器代理配置">
+<meta property="og:description" content="记录在Linux云服务器安装代理">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="http://example.com/assets/config-images/avatar.jpg">
+<meta property="article:published_time" content="2026-12-13T06:05:53.000Z">
+<meta property="article:modified_time" content="2026-12-13T07:26:02.208Z">
+<meta property="article:author" content="wh-DuD">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="http://example.com/assets/config-images/avatar.jpg"><meta name="twitter:title" content="服务器代理配置">
+  
+  
+  
+
+  <!-- feed -->
+  
+
+  <link rel="preload" href="/css/main.css?v=1.38.0" as="style">
+  <link rel="stylesheet" href="/css/main.css?v=1.38.0">
+
+
+  
+    <link rel="shortcut icon" href="/assets/config-images/favicon.jpg">
+  
+
+  
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"wh-DuD","sameAs":[],"image":"http://example.com/assets/config-images/avatar.jpg"},"dateCreated":"2026-12-13T14:05:53+08:00","dateModified":"2026-12-13T15:26:02+08:00","datePublished":"2026-12-13T14:05:53+08:00","description":"记录在Linux云服务器安装代理","headline":"服务器代理配置","mainEntityOfPage":{"@type":"WebPage","@id":"http://example.com/2026/12/13/%E6%9C%8D%E5%8A%A1%E5%99%A8%E4%BB%A3%E7%90%86%E9%85%8D%E7%BD%AE/"},"publisher":{"@type":"Organization","name":"wh-DuD","sameAs":[],"image":"http://example.com/assets/config-images/avatar.jpg","logo":{"@type":"ImageObject","url":"http://example.com/assets/config-images/avatar.jpg"}},"url":"http://example.com/2026/12/13/%E6%9C%8D%E5%8A%A1%E5%99%A8%E4%BB%A3%E7%90%86%E9%85%8D%E7%BD%AE/","image":[]}</script>
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/xaoxuu/favicon/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="/assets/xaoxuu/favicon/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="/assets/xaoxuu/favicon/favicon-16x16.png"><link rel="manifest" href="/assets/xaoxuu/favicon/site.webmanifest"><link rel="shortcut icon" href="/assets/xaoxuu/favicon/favicon.ico"><meta name="theme-color" content="#f8f8f8"><link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/lxgw-wenkai-screen-webfont/1.7.0/style.min.css" media="all" />
+</head>
+<body><div id="l_cover"></div><div class="l_body content" id="start" layout="post" type="tech" ><aside class="l_left"><div class="sidebg"></div><div class="leftbar-container">
+
+
+
+<header class="header"><div class="logo-wrap"><a class="avatar" href="/about/"><div class="bg" style="opacity:0;background-image:url(https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/avatar/round/rainbow64@3x.webp);"></div><img no-lazy class="avatar" src="/assets/config-images/avatar.jpg" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></a><a class="title" href="/"><div class="main">wh-DuD</div><div class="sub cap">行到水穷处, 坐看云起时</div></a></div></header>
+
+
+<div class="search-wrapper" id="search-wrapper"><form class="search-form"><a class="search-button" onclick="document.getElementById(&quot;search-input&quot;).focus();"><svg t="1705074644177" viewBox="0 0 1025 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="1560" width="200" height="200"><path d="M1008.839137 935.96571L792.364903 719.491476a56.783488 56.783488 0 0 0-80.152866 0 358.53545 358.53545 0 1 1 100.857314-335.166073 362.840335 362.840335 0 0 1-3.689902 170.145468 51.248635 51.248635 0 1 0 99.217358 26.444296 462.057693 462.057693 0 1 0-158.255785 242.303546l185.930047 185.725053a51.248635 51.248635 0 0 0 72.568068 0 51.248635 51.248635 0 0 0 0-72.978056z" p-id="1561"></path><path d="M616.479587 615.969233a50.428657 50.428657 0 0 0-61.498362-5.534852 174.655348 174.655348 0 0 1-177.525271 3.484907 49.403684 49.403684 0 0 0-58.833433 6.76482l-3.074918 2.869923a49.403684 49.403684 0 0 0 8.609771 78.10292 277.767601 277.767601 0 0 0 286.992355-5.739847 49.403684 49.403684 0 0 0 8.404776-76.667958z" p-id="1562"></path></svg></a><input type="text" class="search-input" id="search-input" placeholder="站内搜索"></form><div id="search-result"></div><div class="search-no-result">没有找到内容！</div></div>
+
+<div class="widgets">
+<svg class="grad-def" width="0" height="0" aria-hidden="true" focusable="false"><defs><linearGradient id="leftbar-active-icon-grad" x1="75%" y1="6.7%" x2="6.7%" y2="125%"><stop offset="20%" style="stop-color:var(--item-theme-light)"/><stop offset="60%" style="stop-color:var(--item-theme)"/></linearGradient></defs></svg>
+<div class="nav-area">
+
+<nav class="menu dis-select"><a class="nav-item active themed" style="--item-grad:url(#menu-grad-post);--item-theme:#1BCDFC" title="博客" href="/"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M5.879 2.879C5 3.757 5 5.172 5 8v8c0 2.828 0 4.243.879 5.121C6.757 22 8.172 22 11 22h2c2.828 0 4.243 0 5.121-.879C19 20.243 19 18.828 19 16V8c0-2.828 0-4.243-.879-5.121C17.243 2 15.828 2 13 2h-2c-2.828 0-4.243 0-5.121.879M8.25 17a.75.75 0 0 1 .75-.75h3a.75.75 0 0 1 0 1.5H9a.75.75 0 0 1-.75-.75M9 12.25a.75.75 0 0 0 0 1.5h6a.75.75 0 0 0 0-1.5zM8.25 9A.75.75 0 0 1 9 8.25h6a.75.75 0 0 1 0 1.5H9A.75.75 0 0 1 8.25 9" clip-rule="evenodd"/><path fill="currentColor" d="M5.235 4.058C5 4.941 5 6.177 5 8v8c0 1.823 0 3.058.235 3.942L5 19.924c-.975-.096-1.631-.313-2.121-.803C2 18.243 2 16.828 2 14v-4c0-2.829 0-4.243.879-5.121c.49-.49 1.146-.707 2.121-.803zm13.53 15.884C19 19.058 19 17.822 19 16V8c0-1.823 0-3.059-.235-3.942l.235.018c.975.096 1.631.313 2.121.803C22 5.757 22 7.17 22 9.999v4c0 2.83 0 4.243-.879 5.122c-.49.49-1.146.707-2.121.803z" opacity=".5"/></svg><span>博客</span><span class="active-dot"></span>
+<svg class="grad-def" width="0" height="0" aria-hidden="true" focusable="false"><defs><linearGradient id="menu-grad-post" x1="75%" y1="6.7%" x2="6.7%" y2="125%"><stop offset="20%" style="stop-color:var(--item-theme-light)"/><stop offset="60%" style="stop-color:var(--item-theme)"/></linearGradient></defs></svg>
+</a><a class="nav-item themed" style="--item-grad:url(#menu-grad-wiki);--item-theme:#3DC550" title="文档" href="/wiki/"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M14.25 4.48v3.057c0 .111 0 .27.02.406a.936.936 0 0 0 .445.683a.96.96 0 0 0 .783.072c.13-.04.272-.108.378-.159L17 8.005l1.124.534c.106.05.248.119.378.16a.958.958 0 0 0 .783-.073a.936.936 0 0 0 .444-.683c.021-.136.021-.295.021-.406V3.031c.113-.005.224-.01.332-.013C21.154 2.98 22 3.86 22 4.933v11.21c0 1.112-.906 2.01-2.015 2.08c-.97.06-2.108.179-2.985.41c-1.082.286-1.99 1.068-3.373 1.436c-.626.167-1.324.257-1.627.323V5.174c.32-.079 1.382-.203 1.674-.371c.184-.107.377-.216.576-.323m5.478 8.338a.75.75 0 0 1-.546.91l-4 1a.75.75 0 0 1-.364-1.456l4-1a.75.75 0 0 1 .91.546" clip-rule="evenodd"/><path fill="currentColor" d="M18.25 3.151c-.62.073-1.23.18-1.75.336a8.2 8.2 0 0 0-.75.27v3.182l.75-.356l.008-.005a1.13 1.13 0 0 1 .492-.13c.047 0 .094.004.138.01c.175.029.315.1.354.12l.009.005l.749.356V3.647z"/><path fill="currentColor" d="M12 5.214c-.334-.064-1.057-.161-1.718-.339C8.938 4.515 8.05 3.765 7 3.487c-.887-.234-2.041-.352-3.018-.412C2.886 3.007 2 3.9 2 4.998v11.146c0 1.11.906 2.01 2.015 2.079c.97.06 2.108.179 2.985.41c.486.129 1.216.431 1.873.726c1.005.451 2.052.797 3.127 1.034z" opacity=".5"/><path fill="currentColor" d="M4.273 12.818a.75.75 0 0 1 .91-.545l4 1a.75.75 0 1 1-.365 1.455l-4-1a.75.75 0 0 1-.545-.91m.909-4.545a.75.75 0 1 0-.364 1.455l4 1a.75.75 0 0 0 .364-1.455z"/></svg><span>文档</span>
+<svg class="grad-def" width="0" height="0" aria-hidden="true" focusable="false"><defs><linearGradient id="menu-grad-wiki" x1="75%" y1="6.7%" x2="6.7%" y2="125%"><stop offset="20%" style="stop-color:var(--item-theme-light)"/><stop offset="60%" style="stop-color:var(--item-theme)"/></linearGradient></defs></svg>
+</a><a class="nav-item themed" style="--item-grad:url(#menu-grad-explore);--item-theme:#FA6400" title="探索" href="/explore/"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="currentColor" d="M20 12a8 8 0 1 1-16 0a8 8 0 0 1 16 0" opacity=".5"/><path fill="currentColor" d="M17.712 5.453c1.047-.193 2.006-.259 2.797-.152c.77.103 1.536.393 1.956 1.064c.446.714.312 1.542-.012 2.258c-.33.728-.918 1.499-1.672 2.268c-1.516 1.547-3.836 3.226-6.597 4.697c-2.763 1.472-5.495 2.484-7.694 2.92c-1.095.217-2.098.299-2.923.201c-.8-.095-1.6-.383-2.032-1.075c-.47-.752-.296-1.63.07-2.379c.375-.768 1.032-1.586 1.872-2.403L4 12.416c0 .219.083.71.168 1.146c.045.23.09.444.123.596c-.652.666-1.098 1.263-1.339 1.756c-.277.567-.208.825-.145.925c.072.116.305.305.937.38c.609.073 1.44.018 2.455-.183c2.02-.4 4.613-1.351 7.28-2.772c2.667-1.42 4.85-3.015 6.23-4.423c.694-.707 1.15-1.334 1.377-1.836c.233-.515.167-.75.107-.844c-.07-.112-.289-.294-.883-.374c-.542-.072-1.272-.041-2.163.112L16.87 5.656c.338-.101.658-.17.842-.203"/></svg><span>探索</span>
+<svg class="grad-def" width="0" height="0" aria-hidden="true" focusable="false"><defs><linearGradient id="menu-grad-explore" x1="75%" y1="6.7%" x2="6.7%" y2="125%"><stop offset="20%" style="stop-color:var(--item-theme-light)"/><stop offset="60%" style="stop-color:var(--item-theme)"/></linearGradient></defs></svg>
+</a><a class="nav-item themed" style="--item-grad:url(#menu-grad-social);--item-theme:#F44336" title="社交" href="/friends/"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="currentColor" d="m13.629 20.472l-.542.916c-.483.816-1.69.816-2.174 0l-.542-.916c-.42-.71-.63-1.066-.968-1.262c-.338-.197-.763-.204-1.613-.219c-1.256-.021-2.043-.098-2.703-.372a5 5 0 0 1-2.706-2.706C2 14.995 2 13.83 2 11.5v-1c0-3.273 0-4.91.737-6.112a5 5 0 0 1 1.65-1.651C5.59 2 7.228 2 10.5 2h3c3.273 0 4.91 0 6.113.737a5 5 0 0 1 1.65 1.65C22 5.59 22 7.228 22 10.5v1c0 2.33 0 3.495-.38 4.413a5 5 0 0 1-2.707 2.706c-.66.274-1.447.35-2.703.372c-.85.015-1.275.022-1.613.219c-.338.196-.548.551-.968 1.262" opacity=".5"/><path fill="currentColor" d="M10.99 14.308c-1.327-.978-3.49-2.84-3.49-4.593c0-2.677 2.475-3.677 4.5-1.609c2.025-2.068 4.5-1.068 4.5 1.609c0 1.752-2.163 3.615-3.49 4.593c-.454.335-.681.502-1.01.502c-.329 0-.556-.167-1.01-.502"/></svg><span>社交</span>
+<svg class="grad-def" width="0" height="0" aria-hidden="true" focusable="false"><defs><linearGradient id="menu-grad-social" x1="75%" y1="6.7%" x2="6.7%" y2="125%"><stop offset="20%" style="stop-color:var(--item-theme-light)"/><stop offset="60%" style="stop-color:var(--item-theme)"/></linearGradient></defs></svg>
+</a></nav>
+</div>
+
+
+<widget class="widget-wrapper slide-up recent post-list"><div class="widget-header dis-select"><span class="name">最近更新</span></div><div class="widget-body fs14"><a class="item title" href="/2026/12/13/%E6%9C%8D%E5%8A%A1%E5%99%A8%E4%BB%A3%E7%90%86%E9%85%8D%E7%BD%AE/"><span class="title">服务器代理配置</span></a><a class="item title" href="/2026/05/16/claude-code%E5%AE%89%E8%A3%85%E8%AE%B0%E5%BD%95/"><span class="title">claude code安装记录</span></a><a class="item title" href="/2026/05/16/Hexo%E7%BB%B4%E6%8A%A4%E6%93%8D%E4%BD%9C/"><span class="title">Hexo维护操作</span></a><a class="item title" href="/2026/08/24/WSL%E7%A3%81%E7%9B%98%E7%A9%BA%E9%97%B4%E9%87%8A%E6%94%BE/"><span class="title">WSL2磁盘空间释放</span></a><a class="item title" href="/2026/05/17/%E5%AE%9E%E4%B9%A0%E6%8C%87%E4%BB%A4%E8%AE%B0%E5%BD%95/"><span class="title">实习过程记录</span></a><a class="item title" href="/2026/06/01/%E6%9C%AC%E7%A7%91%E9%98%B6%E6%AE%B5%E6%AF%95%E4%B8%9A/"><span class="title">本科阶段毕业</span></a><a class="item title" href="/2026/05/17/conda%E6%93%8D%E4%BD%9C/"><span class="title">conda操作</span></a><a class="item title" href="/2026/05/17/Clash%E7%B3%BB%E7%BB%9F%E4%BB%A3%E7%90%86%E9%97%AE%E9%A2%98%E5%8F%8A%E8%A7%A3%E5%86%B3%E6%96%B9%E6%A1%88/"><span class="title">Clash代理问题及解决方案</span></a><a class="item title" href="/2026/05/16/%E5%8D%9A%E5%AE%A2%E6%90%AD%E5%BB%BA%E8%AE%B0%E5%BD%95/"><span class="title">博客搭建记录</span></a></div></widget>
+</div>
+
+</div></aside><div class="l_main" id="main">
+
+
+
+
+
+
+<div class="article-banner-wrap slide-up"><div class="article banner top">
+  <div class="content">
+    <div class="top bread-nav footnote"><div class="left"><div class="flex-row" id="breadcrumb"><a class="cap breadcrumb" href="/">主页</a>
+<span class="sep"></span><a class="cap breadcrumb" href="/">文章</a></div>
+<div class="flex-row" id="post-meta"><span class="text created">发布于：<time datetime="2026-12-13T06:05:53.000Z">2026-12-13</time></span><span class="sep updated"></span><span class="text updated">更新于：<time datetime="2026-12-13T07:26:02.208Z">2026-12-13</time></span></div></div></div>
+    
+    <div class="bottom only-title">
+      
+      <div class="text-area">
+        <h1 class="text title"><span>服务器代理配置</span></h1>
+        
+      </div>
+    </div>
+    
+  </div>
+  </div></div>
+<article class="md-text content slide-up"><p>记录在Linux云服务器安装代理</p>
+<span id="more"></span>
+
+<h1 id="在服务器中运行Mihomo-原Clash-Meta"><a href="#在服务器中运行Mihomo-原Clash-Meta" class="headerlink" title="在服务器中运行Mihomo(原Clash.Meta)"></a>在服务器中运行Mihomo(原Clash.Meta)</h1><p>Mihomo + systemd 开机自启动 + 本地代理端口的部署方式</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">阿里云服务器</span><br><span class="line">    │</span><br><span class="line">    ├── 正常网站、国内业务 → 直接访问</span><br><span class="line">    │</span><br><span class="line">    └── GitHub 等网站</span><br><span class="line">            ↓</span><br><span class="line">      Mihomo 本地代理</span><br><span class="line">            ↓</span><br><span class="line">       可用的代理节点</span><br><span class="line">            ↓</span><br><span class="line">          GitHub</span><br></pre></td></tr></table></figure>
+
+<h2 id="1-安装"><a href="#1-安装" class="headerlink" title="1.安装"></a>1.安装</h2><h3 id="1-1-查看配置"><a href="#1-1-查看配置" class="headerlink" title="1.1 查看配置"></a>1.1 查看配置</h3><figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">cat /etc/os-release</span><br><span class="line">uname -m</span><br><span class="line">free -h</span><br></pre></td></tr></table></figure>
+
+<p>分别查看操作系统、CPU 架构和内存大小</p>
+<h3 id="1-2-下载Mihomo"><a href="#1-2-下载Mihomo" class="headerlink" title="1.2 下载Mihomo"></a>1.2 下载Mihomo</h3><p><a target="_blank" rel="noopener" href="https://github.com/MetaCubeX/mihomo/releases/latest?utm_source=chatgpt.com">Mihomo官方GitHub Releases</a></p>
+<p>根据刚才查看的配置选择合适的安装包</p>
+<p>这里AI建议选择<code>mihomo-linux-amd64-v1-版本号.deb</code></p>
+<p>由于服务器访问 GitHub 比较慢，可以先在自己的电脑上下载，然后使用 SCP 上传至服务器</p>
+<p>在自己电脑的终端执行</p>
+<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">scp mihomo-linux-amd64-v1-*.deb root@你的服务器公网IP:/tmp/</span><br></pre></td></tr></table></figure>
+
+<h3 id="1-3-安装Mihomo"><a href="#1-3-安装Mihomo" class="headerlink" title="1.3 安装Mihomo"></a>1.3 安装Mihomo</h3><p>在云服务器中</p>
+<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">sudo apt install /tmp/mihomo-linux-amd64-v1-*.deb</span><br></pre></td></tr></table></figure>
+
+<p>检查是否安装成功</p>
+<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">mihomo -v</span><br></pre></td></tr></table></figure>
+
+<p>创建配置文件目录</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">sudo mkdir -p /etc/mihomo</span><br><span class="line">sudo chmod 700 /etc/mihomo</span><br></pre></td></tr></table></figure>
+
+<h3 id="1-4-导入Clash订阅配置"><a href="#1-4-导入Clash订阅配置" class="headerlink" title="1.4 导入Clash订阅配置"></a>1.4 导入Clash订阅配置</h3><h4 id="1-4-1-正常前置步骤"><a href="#1-4-1-正常前置步骤" class="headerlink" title="1.4.1 正常前置步骤"></a>1.4.1 正常前置步骤</h4><p>如果订阅返回的是完整YAML配置, 可以执行:</p>
+<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">sudo curl -fL &#x27;你的Clash订阅链接&#x27; \</span><br><span class="line">  -o /etc/mihomo/config.yaml</span><br></pre></td></tr></table></figure>
+<p>检查配置文件</p>
+<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">file /etc/mihomo/config.yaml</span><br><span class="line">head -c 300 /etc/mihomo/config.yaml</span><br></pre></td></tr></table></figure>
+
+<p>根据显示的内容, 可以分为以下几种情况</p>
+<table>
+<thead>
+<tr>
+<th>文件内容特征</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>mixed-port:</code>、<code>proxies:</code>、<code>proxy-groups:</code></td>
+<td>正常的 YAML 配置</td>
+</tr>
+<tr>
+<td>一整段类似 <code>dm1lc3M6Ly...</code> 的字符</td>
+<td>Base64 编码的订阅</td>
+</tr>
+<tr>
+<td><code>&lt;!DOCTYPE html&gt;</code> 或 <code>&lt;html&gt;</code></td>
+<td>下载到了网页，而不是订阅配置</td>
+</tr>
+<tr>
+<td><code>vless://</code>、<code>vmess://</code>、<code>ss://</code></td>
+<td>原始节点列表</td>
+</tr>
+<tr>
+<td><code>Access Denied</code>、<code>Forbidden</code></td>
+<td>订阅服务器拒绝访问</td>
+</tr>
+<tr>
+<td><code>{&quot;...&quot;: ...}</code></td>
+<td>可能是 JSON 格式配置或错误信息</td>
+</tr>
+</tbody></table>
+<p>可用<code>cat /etc/mihomo/config.yaml</code>查看是否为正确配置文件, 正常的Clash配置文件通常类似这样:</p>
+<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line">mixed-port: 7890</span><br><span class="line">allow-lan: false</span><br><span class="line">mode: rule</span><br><span class="line">log-level: info</span><br><span class="line"></span><br><span class="line">proxies:</span><br><span class="line">  ...</span><br><span class="line"></span><br><span class="line">proxy-groups:</span><br><span class="line">  ...</span><br><span class="line"></span><br><span class="line">rules:</span><br><span class="line">  ...</span><br></pre></td></tr></table></figure>
+
+<p>然后检查配置是否合法</p>
+<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">mihomo -t -d /etc/mihomo</span><br></pre></td></tr></table></figure>
+
+<p>如果提示</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">configuration file /etc/mihomo/config.yaml test is successful</span><br></pre></td></tr></table></figure>
+
+<p>说明配置通过了语法检查</p>
+<h4 id="1-4-2-出错记录"><a href="#1-4-2-出错记录" class="headerlink" title="1.4.2 出错记录"></a>1.4.2 出错记录</h4><p>如果发现内容是一大段英文本文, 则使用下面的命令,部分订阅服务会根据 HTTP User-Agent 返回不同格式的配置:</p>
+<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">curl -fL -A &#x27;Clash.Meta&#x27; \</span><br><span class="line">  &#x27;你的订阅链接&#x27; \</span><br><span class="line">  -o /tmp/mihomo-config.yaml</span><br></pre></td></tr></table></figure>
+
+<p>接着检查配置</p>
+<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">mihomo -t -f /tmp/mihomo-config.yaml -d /etc/mihomo</span><br></pre></td></tr></table></figure>
+
+<p>测试成功, 执行</p>
+<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">cp /tmp/mihomo-config.yaml /etc/mihomo/config.yaml</span><br><span class="line">chmod 600 /etc/mihomo/config.yaml</span><br></pre></td></tr></table></figure>
+
+<h4 id="1-4-3-后续收尾"><a href="#1-4-3-后续收尾" class="headerlink" title="1.4.3 后续收尾"></a>1.4.3 后续收尾</h4><p>检查订阅中的网络配置</p>
+<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">grep -E &#x27;^(port|socks-port|mixed-port|allow-lan|bind-address|mode|external-controller):&#x27; /etc/mihomo/config.yaml</span><br></pre></td></tr></table></figure>
+
+<p>再执行</p>
+<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">systemctl cat mihomo</span><br></pre></td></tr></table></figure>
+
+<h4 id="1-4-4-优化配置文件"><a href="#1-4-4-优化配置文件" class="headerlink" title="1.4.4 优化配置文件"></a>1.4.4 优化配置文件</h4><figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">vim /etc/mihomo/config.yaml</span><br></pre></td></tr></table></figure>
+
+<p>将以下配置项调整为:</p>
+<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">mixed-port: 7890</span><br><span class="line">allow-lan: false</span><br><span class="line">bind-address: &#x27;127.0.0.1&#x27;</span><br><span class="line">mode: rule</span><br><span class="line">log-level: info</span><br><span class="line"></span><br><span class="line">tun:</span><br><span class="line">  enable: false</span><br></pre></td></tr></table></figure>
+
+<h2 id="2-使用"><a href="#2-使用" class="headerlink" title="2.使用"></a>2.使用</h2><h3 id="2-1-启动Mihomo服务"><a href="#2-1-启动Mihomo服务" class="headerlink" title="2.1 启动Mihomo服务"></a>2.1 启动Mihomo服务</h3><p>确认配置检测通过:</p>
+<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">mihomo -t -d /etc/mihomo</span><br></pre></td></tr></table></figure>
+
+<p>执行:</p>
+<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">systemctl enable mihomo</span><br><span class="line">systemctl restart mihomo</span><br></pre></td></tr></table></figure>
+
+<p>查看服务状态:</p>
+<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">systemctl status mihomo --no-pager</span><br></pre></td></tr></table></figure>
+
+<p>看到 <code>Active: active (running)</code> 则说明服务启动成功</p>
+<h3 id="2-2-设置Github自动使用代理"><a href="#2-2-设置Github自动使用代理" class="headerlink" title="2.2 设置Github自动使用代理"></a>2.2 设置Github自动使用代理</h3><figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">git config --global http.https://github.com.proxy \</span><br><span class="line">  http://127.0.0.1:7890</span><br></pre></td></tr></table></figure>
+
+<h3 id="2-3-设置快捷代理开关"><a href="#2-3-设置快捷代理开关" class="headerlink" title="2.3 设置快捷代理开关"></a>2.3 设置快捷代理开关</h3><figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line">cat &gt;&gt; ~/.bashrc &lt;&lt;&#x27;EOF&#x27;</span><br><span class="line"><span class="meta prompt_"></span></span><br><span class="line"><span class="meta prompt_"># </span><span class="language-bash">Mihomo Proxy</span></span><br><span class="line">proxy_on() &#123;</span><br><span class="line">    export http_proxy=http://127.0.0.1:7890</span><br><span class="line">    export https_proxy=http://127.0.0.1:7890</span><br><span class="line">    export no_proxy=localhost,127.0.0.1,::1</span><br><span class="line">    echo &quot;代理已开启&quot;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line">proxy_off() &#123;</span><br><span class="line">    unset http_proxy https_proxy all_proxy</span><br><span class="line">    unset HTTP_PROXY HTTPS_PROXY ALL_PROXY</span><br><span class="line">    echo &quot;代理已关闭&quot;</span><br><span class="line">&#125;</span><br><span class="line">EOF</span><br><span class="line"></span><br><span class="line">source ~/.bashrc</span><br></pre></td></tr></table></figure>
+
+<p>之后就可以在终端中通过<code>proxy_on</code>和<code>proxy_off</code>在控制开启或关闭代理</p>
+<h3 id="2-4-常用命令"><a href="#2-4-常用命令" class="headerlink" title="2.4 常用命令"></a>2.4 常用命令</h3><table>
+<thead>
+<tr>
+<th>操作</th>
+<th>命令</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>启动</td>
+<td><code>systemctl start mihomo</code></td>
+</tr>
+<tr>
+<td>停止</td>
+<td><code>systemctl stop mihomo</code></td>
+</tr>
+<tr>
+<td>重启</td>
+<td><code>systemctl restart mihomo</code></td>
+</tr>
+<tr>
+<td>查看状态</td>
+<td><code>systemctl status mihomo</code></td>
+</tr>
+<tr>
+<td>实时查看日志</td>
+<td><code>journalctl -u mihomo -f</code></td>
+</tr>
+<tr>
+<td>查看最近50条日志</td>
+<td><code>journalctl -u mihomo -n 50 --no-pager</code></td>
+</tr>
+<tr>
+<td>查看内存占用</td>
+<td><code>ps -C mihomo -o pid,%cpu,%mem,rss</code></td>
+</tr>
+</tbody></table>
+<h3 id="2-5-代理作用范围"><a href="#2-5-代理作用范围" class="headerlink" title="2.5 代理作用范围"></a>2.5 代理作用范围</h3><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>Mihomo 服务</th>
+<th>终端环境变量代理</th>
+<th>GitHub 专用代理</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>配置方式</td>
+<td>systemd</td>
+<td>proxy_on</td>
+<td>git config</td>
+</tr>
+<tr>
+<td>作用范围</td>
+<td>后台代理服务</td>
+<td>当前终端及其子进程</td>
+<td>当前用户的 GitHub HTTPS 操作</td>
+</tr>
+<tr>
+<td>关闭 SSH 后</td>
+<td>继续运行</td>
+<td>随终端结束</td>
+<td>配置保留</td>
+</tr>
+<tr>
+<td>新建终端后</td>
+<td>继续运行</td>
+<td>默认未开启</td>
+<td>配置保留</td>
+</tr>
+<tr>
+<td>服务器重启后</td>
+<td>自启动时恢复</td>
+<td>默认未开启</td>
+<td>配置保留</td>
+</tr>
+<tr>
+<td>proxy_off 后</td>
+<td>继续运行</td>
+<td>关闭</td>
+<td>配置保留</td>
+</tr>
+<tr>
+<td>是否自动接管整台服务器流量</td>
+<td>否</td>
+<td>否</td>
+<td>否</td>
+</tr>
+</tbody></table>
+<h2 id="3-Web图形化管理面板"><a href="#3-Web图形化管理面板" class="headerlink" title="3. Web图形化管理面板"></a>3. Web图形化管理面板</h2><p><a target="_blank" rel="noopener" href="https://github.com/MetaCubeX/metacubexd?utm_source=chatgpt.com">MetaCubeX</a></p>
+<p>部署架构如下</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><span class="line">你的 Windows 电脑</span><br><span class="line">       │</span><br><span class="line">       └── 浏览器</span><br><span class="line">              │</span><br><span class="line">           SSH 隧道</span><br><span class="line">              │</span><br><span class="line">阿里云 Ubuntu 服务器</span><br><span class="line">│</span><br><span class="line">└── Mihomo（systemd 管理）</span><br><span class="line">    │</span><br><span class="line">    ├── 7890：代理端口</span><br><span class="line">    │   ├── GitHub Git</span><br><span class="line">    │   └── proxy_on 的终端</span><br><span class="line">    │</span><br><span class="line">    └── 9090：管理端口</span><br><span class="line">        ├── REST API</span><br><span class="line">        └── MetaCubeXD 网页面板</span><br></pre></td></tr></table></figure>
+
+<h3 id="3-1-安装"><a href="#3-1-安装" class="headerlink" title="3.1 安装"></a>3.1 安装</h3><p>在服务器中</p>
+<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">git clone --depth=1 -b gh-pages \</span><br><span class="line">  https://github.com/MetaCubeX/metacubexd.git \</span><br><span class="line">  /etc/mihomo/ui</span><br></pre></td></tr></table></figure>
+
+<p>备份配置文件</p>
+<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">cp -p /etc/mihomo/config.yaml /etc/mihomo/config.yaml.bak</span><br></pre></td></tr></table></figure>
+
+<p>修改Mihomo配置</p>
+<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">vim /etc/mihomo/config.yaml</span><br></pre></td></tr></table></figure>
+
+<p>添加或修改以下内容</p>
+<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">external-controller: &#x27;127.0.0.1:9090&#x27;</span><br><span class="line">external-ui: /etc/mihomo/ui</span><br><span class="line">secret: &#x27;替换为你自己的复杂密码&#x27;</span><br><span class="line"></span><br><span class="line">profile:</span><br><span class="line">  store-selected: true</span><br></pre></td></tr></table></figure>
+
+<p>验证并重启</p>
+<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">mihomo -t -d /etc/mihomo &amp;&amp; systemctl restart mihomo</span><br></pre></td></tr></table></figure>
+
+<p>检查端口</p>
+<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">ss -lntp | grep -E &#x27;7890|9090&#x27;</span><br></pre></td></tr></table></figure>
+
+<p>预期</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">127.0.0.1:7890</span><br><span class="line">127.0.0.1:9090</span><br></pre></td></tr></table></figure>
+
+<h3 id="3-2-使用"><a href="#3-2-使用" class="headerlink" title="3.2 使用"></a>3.2 使用</h3><p>在本地电脑上</p>
+<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">ssh -N -L 19090:127.0.0.1:9090 root@你的服务器公网IP</span><br></pre></td></tr></table></figure>
+
+<p>然后再浏览器地址栏输入</p>
+<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">http://127.0.0.1:19090/ui/</span><br></pre></td></tr></table></figure>
+
+<p>输入后端地址(<code>http://127.0.0.1:19090</code>)和密码(刚才配置的密码)</p>
+<h1 id="补充"><a href="#补充" class="headerlink" title="补充"></a>补充</h1><h2 id="1-SCP"><a href="#1-SCP" class="headerlink" title="1. SCP"></a>1. SCP</h2><h3 id="1-1-概念理解"><a href="#1-1-概念理解" class="headerlink" title="1.1 概念理解"></a>1.1 概念理解</h3><p>SCP 是 Secure Copy（安全复制）的缩写。前文把 Mihomo 安装包从 Windows 上传到云服务器，用的就是 <code>scp</code>。它通过 SSH 加密连接在两台机器之间复制文件或目录，复制完成后源文件仍然保留。</p>
+<table>
+<thead>
+<tr>
+<th>命令</th>
+<th>全称</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>cp</code></td>
+<td>Copy</td>
+<td>本地文件复制</td>
+</tr>
+<tr>
+<td><code>ssh</code></td>
+<td>Secure Shell</td>
+<td>远程登录服务器</td>
+</tr>
+<tr>
+<td><code>scp</code></td>
+<td>Secure Copy</td>
+<td>安全地远程复制文件</td>
+</tr>
+<tr>
+<td><code>sftp</code></td>
+<td>SSH File Transfer Protocol</td>
+<td>交互式远程文件管理</td>
+</tr>
+<tr>
+<td><code>rsync</code></td>
+<td>Remote Synchronization</td>
+<td>文件增量传输与同步</td>
+</tr>
+</tbody></table>
+<p>SCP 使用 SSH 提供的加密连接和身份验证。现代 OpenSSH 的 <code>scp</code> 命令默认使用 SFTP 协议传输文件，但使用方式仍然是 SCP 的命令语法。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">Windows 本地电脑</span><br><span class="line">        │</span><br><span class="line">        │ SCP 文件传输</span><br><span class="line">        │ SSH 加密通道（默认端口 22）</span><br><span class="line">        │</span><br><span class="line">        ▼</span><br><span class="line">阿里云 Ubuntu 服务器</span><br></pre></td></tr></table></figure>
+
+<p>只要你的电脑能够通过 SSH 登录服务器，且服务器支持相应的文件传输功能，通常就可以直接使用 SCP，无需额外安装服务端软件或开放其他端口。</p>
+<h3 id="1-2-基本语法"><a href="#1-2-基本语法" class="headerlink" title="1.2 基本语法"></a>1.2 基本语法</h3><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">scp [选项] 源路径 [其他源路径...] 目标路径</span><br></pre></td></tr></table></figure>
+
+<p>和 Linux 的 <code>cp</code> 一样，先写要复制的内容，最后写要放到哪里。区分上传和下载时，看远程路径在命令中的位置就够了。</p>
+<table>
+<thead>
+<tr>
+<th>方向</th>
+<th>源路径</th>
+<th>目标路径</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>上传</td>
+<td>本地文件</td>
+<td><code>用户名@服务器地址:/远程目录/</code></td>
+</tr>
+<tr>
+<td>下载</td>
+<td><code>用户名@服务器地址:/远程目录/文件名</code></td>
+<td>本地目录或文件名</td>
+</tr>
+</tbody></table>
+<p>例如 <code>peter@192.0.2.10:/home/peter/tmp/test.py</code> 中，<code>peter</code> 是登录账号，<code>192.0.2.10</code> 是服务器地址，冒号后面是服务器上的路径。</p>
+<table>
+<thead>
+<tr>
+<th>路径写法</th>
+<th>在下面的示例中表示</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>.</code></td>
+<td>当前 PowerShell 所在的本地目录，用 <code>Get-Location</code> 查看</td>
+</tr>
+<tr>
+<td><code>..</code></td>
+<td>本地当前目录的上一级</td>
+</tr>
+<tr>
+<td><code>.\test.py</code></td>
+<td>本地当前目录里的 test.py</td>
+</tr>
+<tr>
+<td><code>peter@192.0.2.10:tmp/</code></td>
+<td>相对于远程登录用户家目录的 tmp 子目录</td>
+</tr>
+<tr>
+<td><code>peter@192.0.2.10:/tmp/</code></td>
+<td>服务器根目录下的 tmp 目录</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>下文命令均在 <strong>Windows 本地 PowerShell</strong> 中执行。已经通过 SSH 登录服务器时，另开一个本地窗口即可。把示例账号、IP 和路径替换为自己的值。若使用前文的 root 账号，可将 <code>peter@192.0.2.10:/home/peter/tmp/</code> 整体换为 <code>root@你的服务器公网IP:/tmp/</code>。</p>
+</blockquote>
+<h3 id="1-3-常见场景"><a href="#1-3-常见场景" class="headerlink" title="1.3 常见场景"></a>1.3 常见场景</h3><p>先确认能用 SSH 登录，并准备好有写入权限的目标目录。下面这条命令会在服务器上创建目录，执行完后返回本地 PowerShell。</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">ssh peter@<span class="number">192.0</span>.<span class="number">2.10</span> <span class="string">&quot;mkdir -p /home/peter/tmp&quot;</span></span><br></pre></td></tr></table></figure>
+
+<h4 id="1-3-1-将本地文件上传到服务器"><a href="#1-3-1-将本地文件上传到服务器" class="headerlink" title="1.3.1 将本地文件上传到服务器"></a>1.3.1 将本地文件上传到服务器</h4><p>如果 test.py 在当前目录中，执行下面这条命令。</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">scp .\test.py peter@<span class="number">192.0</span>.<span class="number">2.10</span>:/home/peter/tmp/</span><br></pre></td></tr></table></figure>
+
+<p>也可以直接指定完整路径。路径中有空格时，用双引号包住整个路径。</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">scp <span class="string">&quot;D:\Downloads\test.py&quot;</span> peter@<span class="number">192.0</span>.<span class="number">2.10</span>:/home/peter/tmp/</span><br></pre></td></tr></table></figure>
+
+<p>上面两种写法按实际位置选一种即可。传输完成后，可以直接从本地检查远程文件。</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">ssh peter@<span class="number">192.0</span>.<span class="number">2.10</span> <span class="string">&quot;ls -lh /home/peter/tmp/test.py&quot;</span></span><br></pre></td></tr></table></figure>
+
+<h4 id="1-3-2-将服务器文件下载到本地"><a href="#1-3-2-将服务器文件下载到本地" class="headerlink" title="1.3.2 将服务器文件下载到本地"></a>1.3.2 将服务器文件下载到本地</h4><p>把远程路径放到前面，最后的点表示下载到当前目录。</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">scp peter@<span class="number">192.0</span>.<span class="number">2.10</span>:/home/peter/tmp/test.py .</span><br></pre></td></tr></table></figure>
+
+<p>如果当前目录已有同名文件，直接下载可能覆盖原文件。练习时可以指定另一个文件名，顺便验证传输前后内容是否一致。</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">scp peter@<span class="number">192.0</span>.<span class="number">2.10</span>:/home/peter/tmp/test.py .\<span class="built_in">test-from</span><span class="literal">-server</span>.py</span><br><span class="line"><span class="built_in">Get-FileHash</span> .\test.py, .\<span class="built_in">test-from</span><span class="literal">-server</span>.py <span class="literal">-Algorithm</span> SHA256</span><br></pre></td></tr></table></figure>
+
+<p>假设上传的是当前目录的 test.py，且之后两端都没有修改文件，两行输出中的 Hash 应当相同。</p>
+<h4 id="1-3-3-复制整个目录或多个文件"><a href="#1-3-3-复制整个目录或多个文件" class="headerlink" title="1.3.3 复制整个目录或多个文件"></a>1.3.3 复制整个目录或多个文件</h4><p>假设本地有一个 project 目录，使用 <code>-r</code> 可以将其中的文件和子目录一起上传。第二条命令把远程目录下载到本地新目录 project-copy。</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">scp <span class="literal">-r</span> .\project peter@<span class="number">192.0</span>.<span class="number">2.10</span>:/home/peter/tmp/</span><br><span class="line">scp <span class="literal">-r</span> peter@<span class="number">192.0</span>.<span class="number">2.10</span>:/home/peter/tmp/project .\project<span class="literal">-copy</span></span><br></pre></td></tr></table></figure>
+
+<p>如果只想上传两个文件，将它们依次写在目标目录之前即可。最后一个参数必须是已存在的目录。</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">scp .\test.py .\README.md peter@<span class="number">192.0</span>.<span class="number">2.10</span>:/home/peter/tmp/</span><br></pre></td></tr></table></figure>
+
+<h3 id="1-4-常用参数"><a href="#1-4-常用参数" class="headerlink" title="1.4 常用参数"></a>1.4 常用参数</h3><table>
+<thead>
+<tr>
+<th>参数</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>-r</code></td>
+<td>递归复制目录</td>
+</tr>
+<tr>
+<td><code>-P</code></td>
+<td>指定服务器的 SSH 端口</td>
+</tr>
+<tr>
+<td><code>-p</code></td>
+<td>尽可能保留源文件的访问时间、修改时间和权限位</td>
+</tr>
+<tr>
+<td><code>-i</code></td>
+<td>指定登录使用的私钥文件</td>
+</tr>
+<tr>
+<td><code>-C</code></td>
+<td>启用压缩，对已经压缩的安装包通常收益有限</td>
+</tr>
+<tr>
+<td><code>-v</code></td>
+<td>输出连接和传输细节，便于排查问题</td>
+</tr>
+<tr>
+<td><code>-q</code></td>
+<td>隐藏进度条等输出</td>
+</tr>
+</tbody></table>
+<p>如果 SSH 服务使用 2222 端口，并且使用指定私钥登录，可以对照下面两条命令。<strong>指定端口时，ssh 用小写 -p，scp 用大写 -P。</strong></p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">ssh <span class="literal">-p</span> <span class="number">2222</span> <span class="literal">-i</span> <span class="string">&quot;<span class="variable">$HOME</span>\.ssh\id_ed25519&quot;</span> peter@<span class="number">192.0</span>.<span class="number">2.10</span> <span class="string">&quot;pwd&quot;</span></span><br><span class="line">scp <span class="literal">-P</span> <span class="number">2222</span> <span class="literal">-i</span> <span class="string">&quot;<span class="variable">$HOME</span>\.ssh\id_ed25519&quot;</span> .\test.py peter@<span class="number">192.0</span>.<span class="number">2.10</span>:/home/peter/tmp/</span><br></pre></td></tr></table></figure>
+
+<p><code>-i</code> 后面是本机私钥的路径。要上传的文件是 test.py，私钥留在本机。</p>
+<h3 id="1-5-常见问题"><a href="#1-5-常见问题" class="headerlink" title="1.5 常见问题"></a>1.5 常见问题</h3><table>
+<thead>
+<tr>
+<th>现象</th>
+<th>优先检查</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>No such file or directory</code></td>
+<td>用 <code>Get-Location</code> 和 <code>Test-Path .\test.py</code> 检查本地路径，再确认远程目录已经创建</td>
+</tr>
+<tr>
+<td><code>Permission denied (publickey)</code></td>
+<td>用相同账号、端口和私钥单独测试 ssh 登录</td>
+</tr>
+<tr>
+<td>已经登录，但写入目标目录时报 <code>Permission denied</code></td>
+<td>先上传到自己的家目录，再登录服务器按需用 sudo 安装到系统目录</td>
+</tr>
+<tr>
+<td>ssh 能登录，scp 提示 <code>subsystem request failed</code></td>
+<td>检查服务器是否提供 SFTP 子系统</td>
+</tr>
+</tbody></table>
+<h2 id="2-SSH-隧道"><a href="#2-SSH-隧道" class="headerlink" title="2. SSH 隧道"></a>2. SSH 隧道</h2><h3 id="2-1-概念理解"><a href="#2-1-概念理解" class="headerlink" title="2.1 概念理解"></a>2.1 概念理解</h3><p>之前我们在 Windows 上访问阿里云服务器的 MetaCubeXD（Mihomo Web 管理面板）时，使用的就是 SSH 隧道（SSH Tunnel），更准确地说，是 SSH 本地端口转发（Local Port Forwarding）。</p>
+<p>SSH 的功能远不止远程登录。它还可以建立一条加密通道，在本地电脑和远程服务器之间转发网络流量，这条通道就叫作 SSH 隧道。</p>
+<p>SSH 的几种主要用途：</p>
+<table>
+<thead>
+<tr>
+<th>功能</th>
+<th>工具或命令</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>远程登录</td>
+<td><code>ssh</code></td>
+</tr>
+<tr>
+<td>远程执行命令</td>
+<td><code>ssh</code></td>
+</tr>
+<tr>
+<td>文件传输</td>
+<td><code>scp</code>、<code>sftp</code></td>
+</tr>
+<tr>
+<td>本地端口转发</td>
+<td><code>ssh -L</code></td>
+</tr>
+<tr>
+<td>远程端口转发</td>
+<td><code>ssh -R</code></td>
+</tr>
+<tr>
+<td>动态端口转发</td>
+<td><code>ssh -D</code></td>
+</tr>
+</tbody></table>
+<h3 id="2-2-为什么之前需要使用-SSH-隧道？"><a href="#2-2-为什么之前需要使用-SSH-隧道？" class="headerlink" title="2.2 为什么之前需要使用 SSH 隧道？"></a>2.2 为什么之前需要使用 SSH 隧道？</h3><p>回顾一下 Mihomo 配置：</p>
+<figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="attr">mixed-port:</span> <span class="number">7890</span></span><br><span class="line"><span class="attr">allow-lan:</span> <span class="literal">false</span></span><br><span class="line"><span class="attr">bind-address:</span> <span class="string">&#x27;127.0.0.1&#x27;</span></span><br><span class="line"></span><br><span class="line"><span class="attr">external-controller:</span> <span class="string">&#x27;127.0.0.1:9090&#x27;</span></span><br><span class="line"><span class="attr">external-ui:</span> <span class="string">/etc/mihomo/ui</span></span><br></pre></td></tr></table></figure>
+
+<p>其中，Mihomo 的管理接口监听在以下地址，面板文件也由这个端口提供。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">127.0.0.1:9090</span><br></pre></td></tr></table></figure>
+
+<p>127.0.0.1 是本地回环地址（Loopback Address），意味着这个管理接口只能从服务器本机访问。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">Windows 电脑</span><br><span class="line">     │</span><br><span class="line">     │ 访问 服务器公网IP:9090</span><br><span class="line">     │</span><br><span class="line">     × 无法连接</span><br><span class="line">     │</span><br><span class="line">阿里云服务器</span><br><span class="line">     └── Mihomo 127.0.0.1:9090</span><br></pre></td></tr></table></figure>
+
+<p>因此在 Windows 浏览器中直接输入服务器公网 IP 和 9090 端口无法访问面板。保留回环监听，通过已有的 SSH 连接进行转发即可，无需在云安全组中开放 7890、9090 或 19090。</p>
+<h3 id="2-3-建立-SSH-隧道"><a href="#2-3-建立-SSH-隧道" class="headerlink" title="2.3 建立 SSH 隧道"></a>2.3 建立 SSH 隧道</h3><p>在 Windows PowerShell 中执行前文的命令。下面沿用 root 账号，实际使用时换成能登录服务器且允许端口转发的账号即可。</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">ssh <span class="literal">-N</span> <span class="literal">-L</span> <span class="number">19090</span>:<span class="number">127.0</span>.<span class="number">0.1</span>:<span class="number">9090</span> root<span class="selector-tag">@</span>服务器IP</span><br></pre></td></tr></table></figure>
+
+<p>完成身份验证后，窗口可能一直没有输出，这是正常现象。保持窗口打开，在 Windows 浏览器中访问 <a target="_blank" rel="noopener" href="http://127.0.0.1:19090/ui/">本地面板入口</a>。</p>
+<p>此时的网络结构是：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">Windows 电脑                         阿里云服务器</span><br><span class="line">┌─────────────────┐                ┌─────────────────┐</span><br><span class="line">│                 │                │                 │</span><br><span class="line">│ 浏览器           │                │ Mihomo          │</span><br><span class="line">│     ↓           │                │     ↑           │</span><br><span class="line">│ 127.0.0.1:19090 │                │ 127.0.0.1:9090  │</span><br><span class="line">│     ↓           │                │     ↑           │</span><br><span class="line">│ SSH 客户端       │════════════════│ SSH 服务端       │</span><br><span class="line">│                 │  SSH 加密隧道   │                 │</span><br><span class="line">└─────────────────┘   默认 22       └─────────────────┘</span><br></pre></td></tr></table></figure>
+
+
+<p>浏览器请求先到达 Windows 的 19090 端口。SSH 客户端把请求通过加密连接发给服务器，服务器上的 SSH 服务再向自己本机的 9090 端口建立连接。响应沿原路返回。</p>
+<table>
+<thead>
+<tr>
+<th>要填写的位置</th>
+<th>正确内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Windows 浏览器地址栏</td>
+<td><code>http://127.0.0.1:19090/ui/</code></td>
+</tr>
+<tr>
+<td>MetaCubeXD 后端地址</td>
+<td><code>http://127.0.0.1:19090</code>，不要附加 <code>/ui/</code></td>
+</tr>
+<tr>
+<td>MetaCubeXD 的 Secret</td>
+<td>服务器 config.yaml 中的 secret 值，不含 YAML 引号</td>
+</tr>
+</tbody></table>
+<h3 id="2-4-详解命令"><a href="#2-4-详解命令" class="headerlink" title="2.4 详解命令"></a>2.4 详解命令</h3><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">ssh -N -L [本地绑定地址:]本地端口:目标地址:目标端口 用户@SSH服务器</span><br></pre></td></tr></table></figure>
+
+<p>方括号表示这一项可以省略。下面把本地绑定地址也写出来，并让 SSH 在无法建立本地监听时直接报错退出。与 2.3 的命令二选一，同时运行会占用同一个端口。</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">ssh <span class="literal">-N</span> <span class="literal">-o</span> ExitOnForwardFailure=yes <span class="literal">-L</span> <span class="number">127.0</span>.<span class="number">0.1</span>:<span class="number">19090</span>:<span class="number">127.0</span>.<span class="number">0.1</span>:<span class="number">9090</span> root<span class="selector-tag">@</span>服务器IP</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>-N</code></td>
+<td>不执行远程命令，保留连接用于转发</td>
+</tr>
+<tr>
+<td><code>-o ExitOnForwardFailure=yes</code></td>
+<td>如果本地端口被占用等原因导致转发建立失败，立即退出。目标服务是否可用仍需单独测试</td>
+</tr>
+<tr>
+<td><code>-L</code></td>
+<td>在运行 ssh 命令的本地电脑上监听端口</td>
+</tr>
+<tr>
+<td>第一个 <code>127.0.0.1</code></td>
+<td>Windows 自己的回环地址，限制本地入口只供本机访问</td>
+</tr>
+<tr>
+<td><code>19090</code></td>
+<td>Windows 浏览器连接的本地端口</td>
+</tr>
+<tr>
+<td>第二个 <code>127.0.0.1</code></td>
+<td>由服务器一侧发起连接时使用的地址，这里指云服务器自己</td>
+</tr>
+<tr>
+<td><code>9090</code></td>
+<td>云服务器上 Mihomo 的管理端口</td>
+</tr>
+<tr>
+<td><code>root@服务器IP</code></td>
+<td>建立 SSH 连接所使用的账号和主机地址</td>
+</tr>
+</tbody></table>
+<p><strong>为什么本地用 19090？</strong> 两端端口可以相同。Windows 上如果已经运行 Clash Verge，本地 9090 可能已被占用。选用 19090 可以避开冲突。如果 19090 也被占用，可以换成 19091，并同步修改浏览器入口和后端地址。服务器的 9090 保持不变。</p>
+<p><strong>如果 SSH 登录端口是 2222 呢？</strong> 只需在 ssh 后添加 <code>-p 2222</code>。它控制的是两台机器之间的 SSH 连接，和上面两个端口各有用途。</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">ssh <span class="literal">-p</span> <span class="number">2222</span> <span class="literal">-N</span> <span class="literal">-L</span> <span class="number">127.0</span>.<span class="number">0.1</span>:<span class="number">19090</span>:<span class="number">127.0</span>.<span class="number">0.1</span>:<span class="number">9090</span> root<span class="selector-tag">@</span>服务器IP</span><br></pre></td></tr></table></figure>
+
+<h3 id="2-5-什么时候需要重新建立隧道"><a href="#2-5-什么时候需要重新建立隧道" class="headerlink" title="2.5 什么时候需要重新建立隧道"></a>2.5 什么时候需要重新建立隧道</h3><table>
+<thead>
+<tr>
+<th>操作</th>
+<th>SSH 隧道</th>
+<th>服务器上的 Mihomo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>关闭浏览器或面板标签页</td>
+<td>保持连接</td>
+<td>继续运行</td>
+</tr>
+<tr>
+<td>退出另一个独立的 SSH 登录窗口</td>
+<td>保持连接</td>
+<td>继续运行</td>
+</tr>
+<tr>
+<td>在运行转发的窗口按 Ctrl+C 或关闭该窗口</td>
+<td>断开</td>
+<td>继续运行</td>
+</tr>
+<tr>
+<td>Windows 关机</td>
+<td>断开</td>
+<td>继续运行</td>
+</tr>
+<tr>
+<td>云服务器重启</td>
+<td>断开</td>
+<td>已启用自启动且配置正常时恢复</td>
+</tr>
+</tbody></table>
+<p>日常只在服务器上用 Git 拉取代码时，不需要一直开着 Windows 上的 SSH 隧道。Git 连接的是服务器本机 7890。下次想查看连接或切换节点时，再执行 2.3 的命令即可。</p>
+<h3 id="2-6-实际排错：面板提示“未检测到后端”"><a href="#2-6-实际排错：面板提示“未检测到后端”" class="headerlink" title="2.6 实际排错：面板提示“未检测到后端”"></a>2.6 实际排错：面板提示“未检测到后端”</h3><p>本次部署时，网页已经打开，面板却提示无法连接 <code>http://127.0.0.1:9090</code>。这时先核对面板保存的后端地址。浏览器运行在 Windows 上，直接访问 9090 会连接 Windows 自己的 9090。按本文配置，应将后端改为 <code>http://127.0.0.1:19090</code>。</p>
+<p>如果地址已经正确，按下面的顺序检查。</p>
+<p><strong>第一步，在云服务器上确认服务和监听端口。</strong> 另开一个 SSH 登录窗口执行以下命令，保留原来的转发窗口。</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">systemctl is-active mihomo</span><br><span class="line">ss -lnt | grep <span class="string">&#x27;:9090&#x27;</span></span><br><span class="line">curl --noproxy <span class="string">&#x27;*&#x27;</span> -i --max-time 5 http://127.0.0.1:9090/version</span><br></pre></td></tr></table></figure>
+
+<p>预期服务为 active，能看到 127.0.0.1:9090。上面的请求没有携带密钥，设置了 secret 时返回 401 Unauthorized 是正常的，说明接口已经响应。</p>
+<p><strong>第二步，在 Windows 另开 PowerShell 检查本地入口。</strong></p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">Test-NetConnection</span> <span class="number">127.0</span>.<span class="number">0.1</span> <span class="literal">-Port</span> <span class="number">19090</span></span><br><span class="line">curl.exe <span class="literal">--noproxy</span> <span class="string">&quot;*&quot;</span> <span class="literal">-i</span> <span class="literal">--max-time</span> <span class="number">5</span> http://<span class="number">127.0</span>.<span class="number">0.1</span>:<span class="number">19090</span>/version</span><br></pre></td></tr></table></figure>
+
+<p>第一条命令只检查本地端口能否连接。第二条命令还会通过隧道请求远端接口。两端都收到预期的 HTTP 响应后，再在面板中填写密钥。</p>
+<table>
+<thead>
+<tr>
+<th>现象</th>
+<th>处理方法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>服务器 9090 没有监听</td>
+<td>检查 Mihomo 服务状态及实际加载的 external-controller 配置</td>
+</tr>
+<tr>
+<td>转发窗口报 <code>Address already in use</code></td>
+<td>检查是否已开过隧道，或改用空闲的本地端口</td>
+</tr>
+<tr>
+<td>Windows 显示 <code>TcpTestSucceeded : False</code></td>
+<td>确认转发窗口仍在运行，核对本地端口</td>
+</tr>
+<tr>
+<td>本地端口能连接，但转发窗口出现 <code>connect failed: Connection refused</code></td>
+<td>核对 -L 中的目标地址和目标端口，确认远端服务仍在运行</td>
+</tr>
+<tr>
+<td>未带密钥测试返回 401，面板填入密钥后仍报 401</td>
+<td>核对面板保存的 Secret 与服务器当前使用的配置是否一致</td>
+</tr>
+<tr>
+<td>管理接口有响应，但访问 &#x2F;ui&#x2F; 返回 404</td>
+<td>检查 external-ui 指向的目录下是否有 index.html</td>
+</tr>
+</tbody></table>
+<h3 id="2-7-三种常见的-SSH-端口转发"><a href="#2-7-三种常见的-SSH-端口转发" class="headerlink" title="2.7 三种常见的 SSH 端口转发"></a>2.7 三种常见的 SSH 端口转发</h3><p>理解三种方式时，先看哪一端监听，再看目标地址由谁决定。</p>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>参数</th>
+<th>哪一端监听</th>
+<th>目标如何确定</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>本地端口转发</td>
+<td><code>-L</code></td>
+<td>SSH 客户端</td>
+<td>命令指定固定目标，由 SSH 服务端一侧连接</td>
+</tr>
+<tr>
+<td>远程端口转发</td>
+<td><code>-R</code></td>
+<td>SSH 服务端</td>
+<td>常规固定目标写法中，由 SSH 客户端一侧连接指定目标</td>
+</tr>
+<tr>
+<td>动态端口转发</td>
+<td><code>-D</code></td>
+<td>SSH 客户端</td>
+<td>本地应用通过 SOCKS 为每个连接指定目标</td>
+</tr>
+</tbody></table>
+<p>本文只需要访问服务器上固定的 9090 端口，因此使用 <code>-L</code>。如果要把本地安装包复制到服务器，使用前面的 <code>scp</code> 即可，无需先建立 19090 转发。</p>
+<p>参考文档：<a target="_blank" rel="noopener" href="https://man.openbsd.org/scp.1">OpenSSH scp 手册</a> · <a target="_blank" rel="noopener" href="https://man.openbsd.org/ssh.1">OpenSSH ssh 手册</a></p>
+</article>
+<div class="article-footer slide-up">
+    <section id="license">
+      <div class="header"><span>许可协议</span></div>
+      <div class="body"><p>本文采用 <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">署名-非商业性使用-相同方式共享 4.0 国际</a> 许可协议，转载请注明出处。</p>
+</div>
+    </section>
+    
+
+
+    <section id="share">
+      <div class="header"><span>分享文章</span></div>
+      <div class="body">
+        <div class="link"><input class="copy-area" readonly="true" id="copy-link" value="http://example.com/2026/12/13/%E6%9C%8D%E5%8A%A1%E5%99%A8%E4%BB%A3%E7%90%86%E9%85%8D%E7%BD%AE/" /></div>
+        <div class="social-wrap dis-select"><a class="social share-item wechat" onclick="util.toggle(&quot;qrcode-wechat&quot;)"><img class="lazy"  src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/social/b32ef3da1162a.svg" /></a><a class="social share-item weibo" target="_blank" rel="external nofollow noopener noreferrer" href="https://service.weibo.com/share/share.php?url=http://example.com/2026/12/13/%E6%9C%8D%E5%8A%A1%E5%99%A8%E4%BB%A3%E7%90%86%E9%85%8D%E7%BD%AE/&title=服务器代理配置 - wh-DuD&summary=记录在Linux云服务器安装代理"><img class="lazy"  src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/social/80c07e4dbb303.svg" /></a><a class="social share-item email" href="mailto:?subject=服务器代理配置 - wh-DuD&amp;body=http://example.com/2026/12/13/%E6%9C%8D%E5%8A%A1%E5%99%A8%E4%BB%A3%E7%90%86%E9%85%8D%E7%BD%AE/"><img class="lazy"  src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/social/a1b00e20f425d.svg" /></a><a class="social share-item link" onclick="util.copy(&quot;copy-link&quot;, &quot;复制成功&quot;)"><img class="lazy"  src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/social/8411ed322ced6.svg" /></a></div>
+        
+        <div class="qrcode" id="qrcode-wechat" style="opacity:0;height:0">
+          <img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="https://api.qrserver.com/v1/create-qr-code/?size=256x256&data=http://example.com/2026/12/13/%E6%9C%8D%E5%8A%A1%E5%99%A8%E4%BB%A3%E7%90%86%E9%85%8D%E7%BD%AE/"/>
+        </div>
+        
+      </div>
+    </section>
+    </div>
+
+<div class="related-wrap slide-up" id="read-next"><section class="body"><div class="item" id="prev"></div><div class="item" id="next"><div class="note">较早文章</div><a href="/2026/08/24/WSL%E7%A3%81%E7%9B%98%E7%A9%BA%E9%97%B4%E9%87%8A%E6%94%BE/">WSL2磁盘空间释放</a></div></section></div>
+
+
+
+
+
+
+<footer class="page-footer slide-up footnote"><hr><div class="text"><p>本站由 <a href="/">wh-DuD</a> 使用 <a target="_blank" rel="noopener" href="https://github.com/xaoxuu/hexo-theme-stellar/tree/1.38.0">Stellar 1.38.0</a> 主题创建。<br>本博客所有文章除特别声明外，均采用 <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> 许可协议，转载请注明出处。</p>
+</div></footer>
+<div class="main-mask" onclick="sidebar.dismiss()"></div></div><aside class="l_right"><div class="widgets">
+
+
+
+<widget class="widget-wrapper slide-up toc" id="data-toc" collapse="false"><div class="widget-header dis-select"><span class="name">本文目录</span><a class="cap-action" onclick="sidebar.toggleTOC()" ><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6h11m-11 6h11m-11 6h11M4 6h1v4m-1 0h2m0 8H4c0-1 2-2 2-3s-1-1.5-2-1"/></svg></a></div><div class="widget-body"><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%9C%A8%E6%9C%8D%E5%8A%A1%E5%99%A8%E4%B8%AD%E8%BF%90%E8%A1%8CMihomo-%E5%8E%9FClash-Meta"><span class="toc-text">在服务器中运行Mihomo(原Clash.Meta)</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#1-%E5%AE%89%E8%A3%85"><span class="toc-text">1.安装</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-1-%E6%9F%A5%E7%9C%8B%E9%85%8D%E7%BD%AE"><span class="toc-text">1.1 查看配置</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#1-2-%E4%B8%8B%E8%BD%BDMihomo"><span class="toc-text">1.2 下载Mihomo</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#1-3-%E5%AE%89%E8%A3%85Mihomo"><span class="toc-text">1.3 安装Mihomo</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#1-4-%E5%AF%BC%E5%85%A5Clash%E8%AE%A2%E9%98%85%E9%85%8D%E7%BD%AE"><span class="toc-text">1.4 导入Clash订阅配置</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#1-4-1-%E6%AD%A3%E5%B8%B8%E5%89%8D%E7%BD%AE%E6%AD%A5%E9%AA%A4"><span class="toc-text">1.4.1 正常前置步骤</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#1-4-2-%E5%87%BA%E9%94%99%E8%AE%B0%E5%BD%95"><span class="toc-text">1.4.2 出错记录</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#1-4-3-%E5%90%8E%E7%BB%AD%E6%94%B6%E5%B0%BE"><span class="toc-text">1.4.3 后续收尾</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#1-4-4-%E4%BC%98%E5%8C%96%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6"><span class="toc-text">1.4.4 优化配置文件</span></a></li></ol></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-%E4%BD%BF%E7%94%A8"><span class="toc-text">2.使用</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#2-1-%E5%90%AF%E5%8A%A8Mihomo%E6%9C%8D%E5%8A%A1"><span class="toc-text">2.1 启动Mihomo服务</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-2-%E8%AE%BE%E7%BD%AEGithub%E8%87%AA%E5%8A%A8%E4%BD%BF%E7%94%A8%E4%BB%A3%E7%90%86"><span class="toc-text">2.2 设置Github自动使用代理</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-3-%E8%AE%BE%E7%BD%AE%E5%BF%AB%E6%8D%B7%E4%BB%A3%E7%90%86%E5%BC%80%E5%85%B3"><span class="toc-text">2.3 设置快捷代理开关</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-4-%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4"><span class="toc-text">2.4 常用命令</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-5-%E4%BB%A3%E7%90%86%E4%BD%9C%E7%94%A8%E8%8C%83%E5%9B%B4"><span class="toc-text">2.5 代理作用范围</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#3-Web%E5%9B%BE%E5%BD%A2%E5%8C%96%E7%AE%A1%E7%90%86%E9%9D%A2%E6%9D%BF"><span class="toc-text">3. Web图形化管理面板</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#3-1-%E5%AE%89%E8%A3%85"><span class="toc-text">3.1 安装</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-2-%E4%BD%BF%E7%94%A8"><span class="toc-text">3.2 使用</span></a></li></ol></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E8%A1%A5%E5%85%85"><span class="toc-text">补充</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#1-SCP"><span class="toc-text">1. SCP</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-1-%E6%A6%82%E5%BF%B5%E7%90%86%E8%A7%A3"><span class="toc-text">1.1 概念理解</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#1-2-%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95"><span class="toc-text">1.2 基本语法</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#1-3-%E5%B8%B8%E8%A7%81%E5%9C%BA%E6%99%AF"><span class="toc-text">1.3 常见场景</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#1-3-1-%E5%B0%86%E6%9C%AC%E5%9C%B0%E6%96%87%E4%BB%B6%E4%B8%8A%E4%BC%A0%E5%88%B0%E6%9C%8D%E5%8A%A1%E5%99%A8"><span class="toc-text">1.3.1 将本地文件上传到服务器</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#1-3-2-%E5%B0%86%E6%9C%8D%E5%8A%A1%E5%99%A8%E6%96%87%E4%BB%B6%E4%B8%8B%E8%BD%BD%E5%88%B0%E6%9C%AC%E5%9C%B0"><span class="toc-text">1.3.2 将服务器文件下载到本地</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#1-3-3-%E5%A4%8D%E5%88%B6%E6%95%B4%E4%B8%AA%E7%9B%AE%E5%BD%95%E6%88%96%E5%A4%9A%E4%B8%AA%E6%96%87%E4%BB%B6"><span class="toc-text">1.3.3 复制整个目录或多个文件</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#1-4-%E5%B8%B8%E7%94%A8%E5%8F%82%E6%95%B0"><span class="toc-text">1.4 常用参数</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#1-5-%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98"><span class="toc-text">1.5 常见问题</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-SSH-%E9%9A%A7%E9%81%93"><span class="toc-text">2. SSH 隧道</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#2-1-%E6%A6%82%E5%BF%B5%E7%90%86%E8%A7%A3"><span class="toc-text">2.1 概念理解</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-2-%E4%B8%BA%E4%BB%80%E4%B9%88%E4%B9%8B%E5%89%8D%E9%9C%80%E8%A6%81%E4%BD%BF%E7%94%A8-SSH-%E9%9A%A7%E9%81%93%EF%BC%9F"><span class="toc-text">2.2 为什么之前需要使用 SSH 隧道？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-3-%E5%BB%BA%E7%AB%8B-SSH-%E9%9A%A7%E9%81%93"><span class="toc-text">2.3 建立 SSH 隧道</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-4-%E8%AF%A6%E8%A7%A3%E5%91%BD%E4%BB%A4"><span class="toc-text">2.4 详解命令</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-5-%E4%BB%80%E4%B9%88%E6%97%B6%E5%80%99%E9%9C%80%E8%A6%81%E9%87%8D%E6%96%B0%E5%BB%BA%E7%AB%8B%E9%9A%A7%E9%81%93"><span class="toc-text">2.5 什么时候需要重新建立隧道</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-6-%E5%AE%9E%E9%99%85%E6%8E%92%E9%94%99%EF%BC%9A%E9%9D%A2%E6%9D%BF%E6%8F%90%E7%A4%BA%E2%80%9C%E6%9C%AA%E6%A3%80%E6%B5%8B%E5%88%B0%E5%90%8E%E7%AB%AF%E2%80%9D"><span class="toc-text">2.6 实际排错：面板提示“未检测到后端”</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-7-%E4%B8%89%E7%A7%8D%E5%B8%B8%E8%A7%81%E7%9A%84-SSH-%E7%AB%AF%E5%8F%A3%E8%BD%AC%E5%8F%91"><span class="toc-text">2.7 三种常见的 SSH 端口转发</span></a></li></ol></li></ol></li></ol></div><div class="widget-footer"><a class="top" onclick="util.scrollTop()"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Solar by 480 Design - https://creativecommons.org/licenses/by/4.0/ --><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path stroke-linejoin="round" d="m9 15.5l3-3l3 3m-6-4l3-3l3 3"/><path d="M7 3.338A9.95 9.95 0 0 1 12 2c5.523 0 10 4.477 10 10s-4.477 10-10 10S2 17.523 2 12c0-1.821.487-3.53 1.338-5"/></g></svg><span>回到顶部</span></a></div></widget>
+</div></aside><div class='float-panel'>
+  <button type='button' style='display:none' class='laptop-only rightbar-toggle mobile' onclick='sidebar.rightbar()'>
+    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6h11m-11 6h11m-11 6h11M4 6h1v4m-1 0h2m0 8H4c0-1 2-2 2-3s-1-1.5-2-1"/></svg>
+  </button>
+  <button type='button' style='display:none' class='mobile-only leftbar-toggle mobile' onclick='sidebar.leftbar()'>
+    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 11c0-3.771 0-5.657 1.172-6.828C4.343 3 6.229 3 10 3h4c3.771 0 5.657 0 6.828 1.172C22 5.343 22 7.229 22 11v2c0 3.771 0 5.657-1.172 6.828C19.657 21 17.771 21 14 21h-4c-3.771 0-5.657 0-6.828-1.172C2 18.657 2 16.771 2 13z"/><path id="sep" stroke-linecap="round" d="M5.5 10h6m-5 4h4m4.5 7V3"/></g></svg>
+  </button>
+</div>
+</div><div class="scripts">
+
+
+<script type="text/javascript">
+  window.canonical = {"originalHost":null,"officialHosts":["localhost"],"encoded":""};
+  window.canonical["param"] = {"permalink":"http://example.com/2026/12/13/%E6%9C%8D%E5%8A%A1%E5%99%A8%E4%BB%A3%E7%90%86%E9%85%8D%E7%BD%AE/","checklink":"/js/plugins/video.js"};
+  // Fix: Ensure page is at the correct top position on data load
+  if (history.scrollRestoration) {
+    history.scrollRestoration = 'auto';
+  }
+  (function() {
+    const scrollHandler = () => {
+      const wikiCover = document.querySelector('#l_cover .l_cover.wiki');
+      const startEl = document.getElementById('start');
+      // 存在有效锚点时，等待布局稳定后滚动到目标
+      // （浏览器原生锚点滚动发生在布局完成前，长文章的懒加载图片/异步组件会把目标顶偏）
+      const hash = window.location.hash;
+      if (hash.length > 1) {
+        let anchorId = hash.slice(1);
+        try {
+          anchorId = decodeURIComponent(anchorId);
+        } catch (e) {
+          // 片段含非法编码时按原样查找
+        }
+        const anchor = document.getElementById(anchorId);
+        if (anchor) {
+          // #start 锚点贴顶，不预留 offset；其余锚点与 TOC 点击滚动保持一致
+          const offset = anchorId === 'start' ? 0 : 32;
+          const targetY = () => anchor.getBoundingClientRect().top + window.scrollY - offset;
+          let timer = null;
+          let lastY = null;
+          let quiet = 0;
+          let attempts = 0;
+          // 记录最近一次资源加载完成时间，判断异步数据/图片是否仍在改变布局
+          let lastResourceTime = performance.now();
+          let observer = null;
+          try {
+            observer = new PerformanceObserver(function (list) {
+              lastResourceTime = performance.now();
+            });
+            observer.observe({ entryTypes: ['resource'] });
+          } catch (e) {}
+          // 统计进行中的 fetch/XHR 请求，异步组件（timeline 等）未完成前不判定布局稳定
+          let pendingRequests = 0;
+          const trackRequest = (fn) => {
+            pendingRequests++;
+            try {
+              const result = fn();
+              if (result && typeof result.finally === 'function') {
+                result.finally(function () {
+                  pendingRequests = Math.max(0, pendingRequests - 1);
+                });
+              } else {
+                pendingRequests = Math.max(0, pendingRequests - 1);
+              }
+              return result;
+            } catch (e) {
+              pendingRequests = Math.max(0, pendingRequests - 1);
+              throw e;
+            }
+          };
+          if (typeof window.fetch === 'function') {
+            const origFetch = window.fetch.bind(window);
+            window.fetch = function () {
+              const args = arguments;
+              return trackRequest(function () {
+                return origFetch.apply(window, args);
+              });
+            };
+          }
+          if (window.XMLHttpRequest) {
+            const origOpen = window.XMLHttpRequest.prototype.open;
+            const origSend = window.XMLHttpRequest.prototype.send;
+            window.XMLHttpRequest.prototype.open = function () {
+              this.__anchorTracked = true;
+              return origOpen.apply(this, arguments);
+            };
+            window.XMLHttpRequest.prototype.send = function () {
+              if (this.__anchorTracked) {
+                pendingRequests++;
+                const done = () => {
+                  if (this.__anchorTracked) {
+                    this.__anchorTracked = false;
+                    pendingRequests = Math.max(0, pendingRequests - 1);
+                  }
+                };
+                this.addEventListener('loadend', done);
+              }
+              return origSend.apply(this, arguments);
+            };
+          }
+          const cancel = () => {
+            if (timer !== null) {
+              clearInterval(timer);
+              timer = null;
+            }
+            if (observer !== null) {
+              try {
+                observer.disconnect();
+              } catch (e) {}
+            }
+          };
+          const adjust = () => {
+            const y = targetY();
+            const atTarget = Math.abs(window.scrollY - y) <= 2;
+            if (!atTarget || lastY === null || Math.abs(y - lastY) > 2) {
+              window.scrollTo({ top: y, behavior: 'instant' });
+              lastY = y;
+              quiet = 0;
+            } else {
+              quiet++;
+            }
+            attempts++;
+            const resourceQuiet = performance.now() - lastResourceTime > 3000;
+            // 位置连续 1.8 秒无变化、无进行中的请求且最近 3 秒无资源加载才视为稳定；最长等待 30 秒
+            if ((quiet >= 3 && pendingRequests === 0 && resourceQuiet) || attempts >= 50) {
+              cancel();
+            }
+          };
+          requestAnimationFrame(() => {
+            // 锚点链接打开时直接定位，不做动画；用户主动点击（如 TOC）仍走平滑滚动
+            window.scrollTo({ top: targetY(), behavior: 'instant' });
+            timer = setInterval(adjust, 600);
+          });
+          // 用户主动滚动时停止自动校正
+          window.addEventListener('wheel', cancel, { passive: true });
+          window.addEventListener('touchstart', cancel, { passive: true });
+          window.addEventListener('mousedown', cancel, { passive: true });
+          window.addEventListener('keydown', cancel, { passive: true });
+          return;
+        }
+      }
+      if (wikiCover && startEl) {
+        window.scrollTo(0, startEl.offsetTop);
+      } else {
+        window.scrollTo(0, 0);
+      }
+    };
+    if (document.readyState !== 'loading') scrollHandler();
+    else document.addEventListener('DOMContentLoaded', scrollHandler);
+  })();
+  const ctx = {
+    date_suffix: {
+      just: `刚刚`,
+      min: `分钟前`,
+      hour: `小时前`,
+      day: `天前`,
+    },
+    root : `/`,
+    tag_plugins: {
+      chat: Object.assign({"api":"https://siteinfo.listentothewind.cn/api/v1"}),
+    }
+  };
+
+  // required plugins (only load if needs)
+  if (`local_search`) {
+    ctx.search = {};
+    ctx.search.service = `local_search`;
+    if (ctx.search.service == 'local_search') {
+      let service_obj = Object.assign({}, `{"field":"all","path":"/search.json","content":true,"skip_search":null,"sort":"-date"}`);
+      ctx.search[ctx.search.service] = service_obj;
+    }
+  }
+  const def = {
+    avatar: `https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/avatar/round/3442075.svg`,
+    cover: `https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/cover/76b86c0226ffd.svg`,
+    loading: `https://api.iconify.design/eos-icons:three-dots-loading.svg?color=%231cd0fd`,
+    data_cache: {"enable":true,"default_ttl":3600,"ttl":{"giscus":600,"waline":600,"artalk":600,"memos":600,"memos-user":86400,"sites":86400,"friends":86400,"friends_and_posts":86400,"siteinfo":86400},"max_entries":200},
+  };
+  const deps = {
+    marked: `https://gcore.jsdelivr.net/npm/marked@13.0/lib/marked.umd.min.js`,
+    lazyload: `https://gcore.jsdelivr.net/npm/vanilla-lazyload@19.1/dist/lazyload.min.js`
+  }
+</script>
+
+<script type="text/javascript">
+  
+  function RunItem() {
+    this.list = []; // 存放回调函数
+    this.start = () => {
+      for (var i = 0; i < this.list.length; i++) {
+        this.list[i].run();
+      }
+    };
+    this.push = (fn, name, setRequestAnimationFrame = true) => {
+      let myfn = fn
+      if (setRequestAnimationFrame) {
+        myfn = () => {
+          utils.requestAnimationFrame(fn)
+        }
+      }
+      var f = new Item(myfn, name);
+      this.list.push(f);
+    };
+    this.remove = (name) => {
+      // 倒序遍历避免 splice 后的索引问题
+      for (let index = this.list.length - 1; index >= 0; index--) {
+        const e = this.list[index];
+        if (e.name === name) {
+          this.list.splice(index, 1);
+        }
+      }
+    }
+    // 构造一个可以run的对象
+    function Item(fn, name) {
+      // 函数名称
+      this.name = name || fn.name;
+      // run方法
+      this.run = () => {
+        try {
+          fn()
+        } catch (error) {
+          console.log(error);
+        }
+      };
+    }
+  }
+
+  const utils = {
+    // 已加载样式缓存
+    _loadedStyles: new Set(),
+
+    // 懒加载 css https://github.com/filamentgroup/loadCSS
+    css: (href, before, media, attributes) => {
+      // 如果样式已加载，直接返回 null
+      if (utils._loadedStyles.has(href)) {
+        return null;
+      }
+      var doc = window.document;
+      var ss = doc.createElement("link");
+      var ref;
+      if (before) {
+        ref = before;
+      } else {
+        var refs = (doc.body || doc.getElementsByTagName("head")[0]).childNodes;
+        ref = refs[refs.length - 1];
+      }
+      var sheets = doc.styleSheets;
+      if (attributes) {
+        for (var attributeName in attributes) {
+          if (attributes.hasOwnProperty(attributeName)) {
+            ss.setAttribute(attributeName, attributes[attributeName]);
+          }
+        }
+      }
+      ss.rel = "stylesheet";
+      ss.href = href;
+      ss.media = "only x";
+      // 标记样式为已加载 (在创建元素后立即标记，防止重复创建)
+      utils._loadedStyles.add(href);
+      function ready(cb) {
+        if (doc.body) {
+          return cb();
+        }
+        setTimeout(function () {
+          ready(cb);
+        });
+      }
+      ready(function () {
+        ref.parentNode.insertBefore(ss, before ? ref : ref.nextSibling);
+      });
+      var onloadcssdefined = function (cb) {
+        var resolvedHref = ss.href;
+        var i = sheets.length;
+        while (i--) {
+          if (sheets[i].href === resolvedHref) {
+            return cb();
+          }
+        }
+        setTimeout(function () {
+          onloadcssdefined(cb);
+        });
+      };
+      function loadCB() {
+        if (ss.addEventListener) {
+          ss.removeEventListener("load", loadCB);
+        }
+        ss.media = media || "all";
+      }
+      if (ss.addEventListener) {
+        ss.addEventListener("load", loadCB);
+      }
+      ss.onloadcssdefined = onloadcssdefined;
+      onloadcssdefined(loadCB);
+      return ss;
+    },
+
+    // 已加载脚本缓存
+    _loadedScripts: new Set(),
+
+    // 已加载元素缓存 (使用 WeakSet 追踪元素实例,避免重复加载)
+    _loadedElements: new WeakSet(),
+
+    js: (src, opt) => new Promise((resolve, reject) => {
+      if (src.startsWith('/')) {
+        src = ctx.root + src.substring(1);
+      }
+      // 如果脚本已加载，直接返回
+      if (utils._loadedScripts.has(src)) {
+        resolve();
+        return;
+      }
+      var script = document.createElement('script');
+      script.src = src;
+      if (opt) {
+        for (let key of Object.keys(opt)) {
+          script[key] = opt[key]
+        }
+      } else {
+        // 默认异步，如果需要同步，第二个参数传入 {} 即可
+        script.async = true
+      }
+      script.onerror = reject
+      script.onload = script.onreadystatechange = function () {
+        const loadState = this.readyState
+        if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+        script.onload = script.onreadystatechange = null
+        utils._loadedScripts.add(src);
+        resolve()
+      }
+      document.head.appendChild(script)
+    }),
+
+    // 原生 DOM 工具：querySelector / querySelectorAll 简写
+    qs: (sel, ctx) => (ctx || document).querySelector(sel),
+    qsa: (sel, ctx) => Array.prototype.slice.call((ctx || document).querySelectorAll(sel)),
+
+    // 原生 DOM 封装：常用 DOM 操作方法子集（find/append/class/attr/事件等）
+    dom: (selector, ctx) => {
+      var els = [];
+      if (typeof selector === 'string') {
+        els = utils.qsa(selector, ctx);
+      } else if (selector && selector.nodeType === 1) {
+        els = [selector];
+      } else if (selector && typeof selector.length === 'number') {
+        els = Array.prototype.slice.call(selector);
+      }
+      var api = {
+        length: els.length,
+        each: function (fn) {
+          els.forEach(function (el, i) {
+            fn.call(el, i, el);
+          });
+          return api;
+        },
+        find: function (sel) {
+          var result = [];
+          els.forEach(function (el) {
+            Array.prototype.push.apply(result, el.querySelectorAll(sel));
+          });
+          return utils.dom(result);
+        },
+        append: function (content) {
+          els.forEach(function (el) {
+            if (typeof content === 'string') {
+              el.insertAdjacentHTML('beforeend', content);
+            } else if (content && content.nodeType === 1) {
+              el.appendChild(content);
+            } else if (content && typeof content.length === 'number') {
+              Array.prototype.forEach.call(content, function (child) {
+                if (child && child.nodeType === 1) el.appendChild(child);
+              });
+            }
+          });
+          return api;
+        },
+        remove: function () {
+          els.forEach(function (el) {
+            el.remove();
+          });
+        },
+        addClass: function (cls) {
+          els.forEach(function (el) {
+            cls.trim().split(/\s+/).forEach(function (c) {
+              if (c) el.classList.add(c);
+            });
+          });
+          return api;
+        },
+        removeClass: function (cls) {
+          els.forEach(function (el) {
+            cls.trim().split(/\s+/).forEach(function (c) {
+              if (c) el.classList.remove(c);
+            });
+          });
+          return api;
+        },
+        toggleClass: function (cls, force) {
+          els.forEach(function (el) {
+            cls.trim().split(/\s+/).forEach(function (c) {
+              if (c) el.classList.toggle(c, force);
+            });
+          });
+          return api;
+        },
+        attr: function (name, value) {
+          if (value === undefined) {
+            return els[0] ? els[0].getAttribute(name) : undefined;
+          }
+          els.forEach(function (el) {
+            el.setAttribute(name, value);
+          });
+          return api;
+        },
+        data: function (name) {
+          return els[0] ? els[0].getAttribute('data-' + name) : undefined;
+        },
+        text: function (value) {
+          if (value === undefined) {
+            return els[0] ? els[0].textContent : undefined;
+          }
+          els.forEach(function (el) {
+            el.textContent = value;
+          });
+          return api;
+        },
+        html: function (content) {
+          if (content === undefined) {
+            return els[0] ? els[0].innerHTML : undefined;
+          }
+          els.forEach(function (el) {
+            if (typeof content !== 'string' && content && typeof content.length === 'number' && content[0] && content[0].nodeType === 1) {
+              var frag = document.createDocumentFragment();
+              Array.prototype.forEach.call(content, function (child) {
+                frag.appendChild(child);
+              });
+              el.replaceChildren(frag);
+            } else {
+              el.innerHTML = content;
+            }
+          });
+          return api;
+        },
+        val: function (value) {
+          if (value === undefined) {
+            return els[0] ? els[0].value : undefined;
+          }
+          els.forEach(function (el) {
+            el.value = value;
+          });
+          return api;
+        },
+        offset: function () {
+          var el = els[0];
+          if (!el) return { top: 0, left: 0 };
+          var rect = el.getBoundingClientRect();
+          return { top: rect.top + window.scrollY, left: rect.left + window.scrollX };
+        },
+        on: function (event, cb) {
+          els.forEach(function (el) {
+            el.addEventListener(event, cb);
+          });
+          return api;
+        },
+        click: function (cb) { return api.on('click', cb); },
+        focus: function (cb) { return api.on('focus', cb); },
+        keydown: function (cb) { return api.on('keydown', cb); },
+        empty: function () {
+          els.forEach(function (el) {
+            el.replaceChildren();
+          });
+          return api;
+        }
+      };
+      els.forEach(function (el, i) {
+        api[i] = el;
+      });
+      return api;
+    },
+
+    onLoading: (el) => {
+      if (el) {
+        if (el.querySelector('.loading-wrap') === null) {
+          el.insertAdjacentHTML('beforeend', '<div class="loading-wrap"><svg xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" preserveAspectRatio="xMidYMid meet" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path stroke-dasharray="60" stroke-dashoffset="60" stroke-opacity=".3" d="M12 3C16.9706 3 21 7.02944 21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3Z"><animate fill="freeze" attributeName="stroke-dashoffset" dur="1.3s" values="60;0"/></path><path stroke-dasharray="15" stroke-dashoffset="15" d="M12 3C16.9706 3 21 7.02944 21 12"><animate fill="freeze" attributeName="stroke-dashoffset" dur="0.3s" values="15;0"/><animateTransform attributeName="transform" dur="1.5s" repeatCount="indefinite" type="rotate" values="0 12 12;360 12 12"/></path></g></svg></div>');
+        }
+      }
+    },
+    onLoadSuccess: (el) => {
+      if (el) {
+        var wrap = el.querySelector('.loading-wrap');
+        if (wrap) wrap.remove();
+      }
+    },
+    onLoadFailure: (el) => {
+      if (el) {
+        var wrap = el.querySelector('.loading-wrap');
+        if (wrap) {
+          var svg = wrap.querySelector('svg');
+          if (svg) svg.remove();
+          wrap.insertAdjacentHTML('beforeend', '<svg xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" preserveAspectRatio="xMidYMid meet" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path stroke-dasharray="60" stroke-dashoffset="60" d="M12 3L21 20H3L12 3Z"><animate fill="freeze" attributeName="stroke-dashoffset" dur="0.5s" values="60;0"/></path><path stroke-dasharray="6" stroke-dashoffset="6" d="M12 10V14"><animate fill="freeze" attributeName="stroke-dashoffset" begin="0.6s" dur="0.2s" values="6;0"/></path></g><circle cx="12" cy="17" r="1" fill="currentColor" fill-opacity="0"><animate fill="freeze" attributeName="fill-opacity" begin="0.8s" dur="0.4s" values="0;1"/></circle></svg>');
+          wrap.classList.add('error');
+        }
+      }
+    },
+    /********************** data cache ********************************/
+    // 动态数据本地缓存：TTL 未过期直接命中；过期后先显示缓存再后台刷新（stale-while-revalidate）
+    _cacheEnabled: true,
+    _cacheMaxEntryBytes: 200 * 1024,
+    // 同 URL 并发请求去重：页面内多个组件请求同一接口时共享一次 fetch
+    _pendingRequests: {},
+    _fetchShared: (url, options) => {
+      const key = (options && options.method || 'GET') + ' ' + url;
+      if (utils._pendingRequests[key]) {
+        return utils._pendingRequests[key].then(resp => resp.clone());
+      }
+      const promise = fetch(url, options).then(resp => {
+        if (!resp.ok) throw new Error('响应失败');
+        return resp;
+      }).finally(() => {
+        delete utils._pendingRequests[key];
+      });
+      utils._pendingRequests[key] = promise;
+      // 每个调用方各自 clone，避免 Response body 被消费后其他调用方取不到数据
+      return promise.then(resp => resp.clone());
+    },
+    // 延迟执行：缓存写入等非关键操作让出主线程
+    _defer: (fn) => {
+      if (window.requestIdleCallback) {
+        window.requestIdleCallback(fn, { timeout: 3000 });
+      } else {
+        setTimeout(fn, 0);
+      }
+    },
+    cache: {
+      prefix: 'Stellar.data_cache.v1.',
+      enabled: () => !!def.data_cache?.enable && utils._cacheEnabled,
+      serviceId: (el, options) => {
+        if (options && options.service) return options.service;
+        if (el) {
+          const match = String(el.className || '').match(/\bds-([\w-]+)\b/);
+          if (match) return match[1];
+        }
+        return null;
+      },
+      ttl: (el, options) => {
+        const conf = def.data_cache || {};
+        const id = utils.cache.serviceId(el, options);
+        const value = id && conf.ttl && conf.ttl[id] != null ? conf.ttl[id] : conf.default_ttl;
+        return typeof value === 'number' && value > 0 ? value : 0;
+      },
+      shouldCache: (url, options) => {
+        if (!utils.cache.enabled()) return false;
+        if (options && (options.cache === false || options.cache === 'no-store')) return false;
+        if (options && options.method && options.method !== 'GET') return false;
+        // 带时间戳缓存破坏参数的请求不缓存（如 mdrender 的 ?t=）
+        if (/[?&]t=\d{10,}/.test(url)) return false;
+        return true;
+      },
+      get: (url) => {
+        try {
+          const raw = localStorage.getItem(utils.cache.prefix + url);
+          if (!raw) return null;
+          const entry = JSON.parse(raw);
+          if (!entry || typeof entry.text !== 'string' || typeof entry.ts !== 'number') return null;
+          return entry;
+        } catch (e) {
+          console.warn('[cache] 读取失败:', url, e);
+          return null;
+        }
+      },
+      set: (url, text, contentType, ttl) => {
+        if (!(ttl > 0)) return;
+        if (text.length > utils._cacheMaxEntryBytes) return;
+        const entry = JSON.stringify({
+          text: text,
+          contentType: contentType || 'application/json',
+          ts: Date.now(),
+          ttl: ttl
+        });
+        const trySet = () => {
+          try {
+            localStorage.setItem(utils.cache.prefix + url, entry);
+            utils.cache.trim();
+            return true;
+          } catch (e) {
+            return false;
+          }
+        };
+        if (!trySet()) {
+          // 配额不足时淘汰最旧条目后重试一次，仍失败则本会话禁用缓存
+          utils.cache.evictOldest(url);
+          if (!trySet()) {
+            console.warn('[cache] 写入失败，本会话禁用缓存:', url);
+            utils._cacheEnabled = false;
+          }
+        }
+      },
+      trim: () => {
+        try {
+          const max = (def.data_cache && def.data_cache.max_entries) || 200;
+          const keys = [];
+          for (let i = 0; i < localStorage.length; i++) {
+            const key = localStorage.key(i);
+            if (key && key.indexOf(utils.cache.prefix) === 0) keys.push(key);
+          }
+          if (keys.length <= max) return;
+          const sorted = keys.map((key) => {
+            let ts = 0;
+            try {
+              const entry = JSON.parse(localStorage.getItem(key) || 'null');
+              if (entry && typeof entry.ts === 'number') ts = entry.ts;
+            } catch (e) {}
+            return { key, ts };
+          }).sort((a, b) => a.ts - b.ts);
+          for (let i = 0; i < sorted.length - max; i++) {
+            localStorage.removeItem(sorted[i].key);
+          }
+        } catch (e) {
+          console.warn('[cache] 清理失败:', e);
+        }
+      },
+      evictOldest: (exceptUrl) => {
+        try {
+          let oldestKey = null;
+          let oldestTs = Infinity;
+          const exceptKey = utils.cache.prefix + exceptUrl;
+          for (let i = 0; i < localStorage.length; i++) {
+            const key = localStorage.key(i);
+            if (!key || key.indexOf(utils.cache.prefix) !== 0 || key === exceptKey) continue;
+            let ts = 0;
+            try {
+              const entry = JSON.parse(localStorage.getItem(key) || 'null');
+              if (entry && typeof entry.ts === 'number') ts = entry.ts;
+            } catch (e) {}
+            if (ts < oldestTs) {
+              oldestTs = ts;
+              oldestKey = key;
+            }
+          }
+          if (oldestKey) localStorage.removeItem(oldestKey);
+        } catch (e) {}
+      },
+      isFresh: (entry) => {
+        if (!entry || typeof entry.ts !== 'number' || typeof entry.ttl !== 'number') return false;
+        if (!(entry.ttl > 0)) return false;
+        return Date.now() - entry.ts < entry.ttl * 1000;
+      },
+      // 用缓存文本重建 Response，兼容回调中的 resp.json() / resp.text()
+      toResponse: (entry) => new Response(entry.text, {
+        status: 200,
+        statusText: 'OK',
+        headers: { 'Content-Type': entry.contentType }
+      })
+    },
+    request: (el, url, callback, onFailure, options) => {
+      // 检查元素实例是否已加载 (而不是检查属性)
+      if (el && utils._loadedElements.has(el)) {
+        return;
+      }
+      const maxRetry = 3;
+      let retryCount = 0;
+      const ttl = utils.cache.ttl(el, options);
+      const cacheable = utils.cache.shouldCache(url, options) && ttl > 0;
+      const cached = cacheable ? utils.cache.get(url) : null;
+      // 缓存渲染前的初始结构，后台刷新渲染前恢复，避免重复渲染
+      let initialHTML = null;
+      // 缓存渲染完成后（或超时兜底）再启动后台刷新，避免异步渲染未结束就清空重绘
+      let cacheRenderDone = null;
+
+      if (cached) {
+        if (el) {
+          // 已有缓存时不显示加载动画
+          utils.onLoadSuccess?.(el);
+          initialHTML = el.innerHTML;
+        }
+        try {
+          cacheRenderDone = Promise.resolve(callback(utils.cache.toResponse(cached))).catch(e => {
+            console.warn('[request] 缓存渲染失败:', url, e);
+          });
+        } catch (e) {
+          console.warn('[request] 缓存渲染失败:', url, e);
+        }
+        // 缓存未过期：直接完成，不发请求
+        if (utils.cache.isFresh(cached)) {
+          if (el) utils._loadedElements.add(el);
+          return Promise.resolve(cached.text);
+        }
+      } else {
+        utils.onLoading?.(el);
+      }
+
+      return new Promise((resolve, reject) => {
+        const load = () => {
+          let timedOut = false;
+          const timeout = setTimeout(() => {
+            timedOut = true;
+            console.warn('[request] 超时:', url);
+
+            if (++retryCount >= maxRetry) {
+              if (cached) {
+                // 已有缓存渲染，保留缓存内容，不显示失败
+                resolve(cached.text);
+              } else {
+                utils.onLoadFailure?.(el);
+                onFailure?.();
+                reject('请求超时');
+              }
+            } else {
+              setTimeout(load, 1000);
+            }
+          }, 5000);
+
+          utils._fetchShared(url).then(resp => {
+            if (timedOut) return;
+            clearTimeout(timeout);
+            return resp;
+          }).then(data => {
+            if (timedOut) return;
+            // 标记元素实例为已加载
+            if (el) utils._loadedElements.add(el);
+            // 写入缓存（克隆响应，避免影响回调读取；延迟执行，避免阻塞渲染）
+            if (cacheable && data.ok) {
+              utils._defer(() => {
+                data.clone().text().then(text => {
+                  utils.cache.set(url, text, data.headers.get('Content-Type') || 'application/json', ttl);
+                }).catch(() => {});
+              });
+            }
+            // 后台刷新渲染前恢复初始结构，避免缓存渲染的内容重复
+            if (el && initialHTML !== null) {
+              el.innerHTML = initialHTML;
+            }
+            utils.onLoadSuccess?.(el);
+            callback(data);
+            resolve(data);
+          }).catch(err => {
+            clearTimeout(timeout);
+            console.warn('[request] 错误:', err);
+
+            if (++retryCount >= maxRetry) {
+              if (cached) {
+                resolve(cached.text);
+              } else {
+                utils.onLoadFailure?.(el);
+                onFailure?.();
+                reject(err);
+              }
+            } else {
+              setTimeout(load, 1000);
+            }
+          });
+        };
+
+        if (cacheRenderDone) {
+          Promise.race([
+            cacheRenderDone,
+            new Promise(resolve => setTimeout(resolve, 5000))
+          ]).then(load);
+        } else {
+          load();
+        }
+      });
+    },
+    requestWithoutLoading: (url, options = {}, maxRetry = 2, timeout = 5000) => {
+      const ttl = utils.cache.ttl(null, options);
+      const cacheable = utils.cache.shouldCache(url, options) && ttl > 0;
+      const cached = cacheable ? utils.cache.get(url) : null;
+
+      if (cached && utils.cache.isFresh(cached)) {
+        return Promise.resolve(utils.cache.toResponse(cached));
+      }
+
+      return new Promise((resolve, reject) => {
+        let retryCount = 0;
+        // 与 request 保持一致：最终失败时回退 stale 缓存，避免闪失败态
+        const fallback = () => {
+          if (cached) {
+            resolve(utils.cache.toResponse(cached));
+          } else {
+            reject('timeout');
+          }
+        };
+
+        const tryRequest = () => {
+          let timedOut = false;
+          const timer = setTimeout(() => {
+            timedOut = true;
+            if (++retryCount > maxRetry) fallback();
+            else tryRequest();
+          }, timeout);
+
+          utils._fetchShared(url, options)
+            .then(resp => {
+              clearTimeout(timer);
+              if (timedOut) return;
+              if (cacheable) {
+                utils._defer(() => {
+                  resp.clone().text().then(text => {
+                    utils.cache.set(url, text, resp.headers.get('Content-Type') || 'application/json', ttl);
+                  }).catch(() => {});
+                });
+              }
+              resolve(resp);
+            })
+            .catch(err => {
+              clearTimeout(timer);
+              if (timedOut) return;
+              if (++retryCount > maxRetry) {
+                if (cached) {
+                  resolve(utils.cache.toResponse(cached));
+                } else {
+                  reject(err);
+                }
+              } else {
+                setTimeout(tryRequest, 500);
+              }
+            });
+        };
+
+        tryRequest();
+      });
+    },
+    /********************** requestAnimationFrame ********************************/
+    // 1、requestAnimationFrame 会把每一帧中的所有 DOM 操作集中起来，在一次重绘或回流中就完成，并且重绘或回流的时间间隔紧紧跟随浏览器的刷新频率，一般来说，这个频率为每秒60帧。
+    // 2、在隐藏或不可见的元素中，requestAnimationFrame 将不会进行重绘或回流，这当然就意味着更少的的 cpu，gpu 和内存使用量。
+    requestAnimationFrame: (fn) => {
+      if (!window.requestAnimationFrame) {
+        window.requestAnimationFrame = window.requestAnimationFrame || window.mozRequestAnimationFrame || window.webkitRequestAnimationFrame;
+      }
+      window.requestAnimationFrame(fn)
+    },
+    dark: {},
+
+    // 插件初始化管理器 - 统一处理 DOMContentLoaded 事件
+    _pluginInitializers: [],
+    _pluginCleanups: new Map(), // 存储每个插件的清理函数
+    
+    initPlugin: (initFn, name, options = {}) => {
+      if (!initFn || typeof initFn !== 'function') return;
+      
+      // 避免重复注册
+      const pluginName = name || initFn.name;
+      if (utils._pluginInitializers.some(p => p.name === pluginName)) return;
+      
+      // 包装初始化函数，添加防重复执行的保护
+      const wrappedInit = () => {
+        try {
+          // 在执行前先清理旧的资源
+          if (utils._pluginCleanups.has(pluginName)) {
+            const cleanup = utils._pluginCleanups.get(pluginName);
+            if (typeof cleanup === 'function') {
+              cleanup();
+            }
+          }
+          
+          // 执行初始化，可能返回清理函数
+          const cleanup = initFn();
+          
+          // 如果初始化函数返回了清理函数，保存它
+          if (typeof cleanup === 'function') {
+            utils._pluginCleanups.set(pluginName, cleanup);
+          }
+        } catch (error) {
+          console.error(`[Plugin ${pluginName}] 初始化失败:`, error);
+        }
+      };
+      
+      utils._pluginInitializers.push({ 
+        fn: wrappedInit, 
+        name: pluginName,
+        options: options 
+      });
+      
+      // 如果 DOM 已经加载完成，立即执行
+      if (document.readyState === 'complete' || document.readyState === 'interactive') {
+        wrappedInit();
+      } else {
+        // 否则等待 DOMContentLoaded
+        window.addEventListener('DOMContentLoaded', wrappedInit, { once: true });
+      }
+    },
+
+    // 清理所有插件资源
+    cleanupPlugins: () => {
+      utils._pluginCleanups.forEach((cleanup, name) => {
+        try {
+          cleanup();
+        } catch (error) {
+          console.error(`[Plugin ${name}] 清理失败:`, error);
+        }
+      });
+      utils._pluginCleanups.clear();
+    },
+    
+    // 清理所有资源（用于页面卸载或重置）
+    cleanupAll: () => {
+      utils.cleanupPlugins();
+    },
+  };
+
+  // utils.dark.mode 当前模式 dark or light
+  // utils.dark.toggle() 暗黑模式触发器
+  // utils.dark.push(callBack[,"callBackName"]) 传入触发器回调函数
+  utils.dark.method = {
+    toggle: new RunItem(),
+  };
+  utils.dark = Object.assign(utils.dark, {
+    push: utils.dark.method.toggle.push,
+  });
+</script>
+
+<script>
+  const sidebar = {
+    leftbar: () => {
+      if (l_body) {
+        l_body.toggleAttribute('leftbar');
+        l_body.removeAttribute('rightbar');
+      }
+    },
+    rightbar: () => {
+      if (l_body) {
+        l_body.toggleAttribute('rightbar');
+        l_body.removeAttribute('leftbar');
+      }
+    },
+    dismiss: () => {
+      if (l_body) {
+        l_body.removeAttribute('leftbar');
+        l_body.removeAttribute('rightbar');
+      }
+    },
+    toggleTOC: () => {
+      document.querySelector('#data-toc').classList.toggle('collapse');
+    }
+  }
+</script>
+<script type="text/javascript">
+  (() => {
+    const tagSwitchers = document.querySelectorAll('.tag-subtree.parent-tag > a > .tag-switcher-wrapper')
+    for (const tagSwitcher of tagSwitchers) {
+      tagSwitcher.addEventListener('click', (e) => {
+        const parent = e.target.closest('.tag-subtree.parent-tag')
+        parent.classList.toggle('expanded')
+        e.preventDefault()
+      })
+    }
+
+    // Get active tag from query string, then activate it.
+    const urlParams = new URLSearchParams(window.location.search)
+    const activeTag = urlParams.get('tag')
+    if (activeTag) {
+      let tag = document.querySelector(`.tag-subtree[data-tag="${activeTag}"]`)
+      if (tag) {
+        tag.querySelector('a').classList.add('active')
+        
+        while (tag) {
+          tag.classList.add('expanded')
+          tag = tag.parentElement.closest('.tag-subtree.parent-tag')
+        }
+      }
+    }
+  })()
+</script>
+
+<script>
+  // 先声明配置与初始化监听，再异步加载库：
+  // 保证库执行时 lazyLoadOptions 已就绪，避免 async 脚本抢先执行导致自初始化失败
+  // https://www.npmjs.com/package/vanilla-lazyload
+  // Set the options globally
+  // to make LazyLoad self-initialize
+  window.lazyLoadOptions = {
+    elements_selector: ".lazy",
+    callback_loaded: (el) => {
+      el.classList.add('loaded');
+      // {% image %} 没有 .lazy-box 包裹，回退到父元素查找加载图标
+      const wrapper = el.closest('.lazy-box') || el.parentElement;
+      const icon = wrapper?.querySelector('.lazy-icon');
+      if (icon) icon.remove();
+    }
+  };
+  // 监听初始化事件，获取 LazyLoad 实例
+  window.addEventListener(
+    "LazyLoad::Initialized",
+    function (event) {
+      window.lazyLoadInstance = event.detail.instance;
+    },
+    false
+  );
+  document.addEventListener('DOMContentLoaded', function () {
+    window.lazyLoadInstance?.update();
+  });
+
+  window.wrapLazyloadImages = (container) => {
+    if (typeof container === 'string') {
+      container = document.querySelector(container);
+    }
+    if (!container) return;
+
+    const images = container.querySelectorAll('img');
+    images.forEach((img) => {
+      if (img.classList.contains('lazy')) return;
+
+      const src = img.getAttribute('src');
+      if (!src) return;
+
+      const wrapper = document.createElement('div');
+      wrapper.className = 'lazy-box';
+
+      const newImg = img.cloneNode();
+      newImg.removeAttribute('src');
+      newImg.setAttribute('data-src', src);
+      newImg.classList.add('lazy');
+
+      const icon = document.createElement('div');
+      icon.className = 'lazy-icon';
+      if (def.loading) {
+        icon.style.backgroundImage = `url("${def.loading}")`;
+      }
+
+      wrapper.appendChild(newImg);
+      wrapper.appendChild(icon);
+
+      img.replaceWith(wrapper);
+    });
+
+    // 通知 LazyLoad 更新
+    if (window.lazyLoadInstance?.update) {
+      window.lazyLoadInstance.update();
+    }
+  }
+</script>
+<script async src="https://gcore.jsdelivr.net/npm/vanilla-lazyload@19.1/dist/lazyload.min.js"></script>
+
+
+<!-- required -->
+<script src="/js/main.js?v=1.38.0" defer></script>
+
+<script type="text/javascript">
+  const applyTheme = (theme) => {
+    if (theme === 'auto') {
+      document.documentElement.removeAttribute('data-theme')
+    } else {
+      document.documentElement.setAttribute('data-theme', theme)
+    }
+
+    // applyThemeToGiscus(theme)
+  }
+
+  // FIXME: 这会导致无法使用 preferred_color_scheme 以外的主题
+  const applyThemeToGiscus = (theme) => {
+    // theme = theme === 'auto' ? 'preferred_color_scheme' : theme
+    const cmt = document.getElementById('giscus')
+    if (cmt) {
+      // This works before giscus load.
+      cmt.setAttribute('data-theme', theme)
+    }
+
+    const iframe = document.querySelector('#comments > section.giscus > iframe')
+    if (iframe) {
+      // This works after giscus loaded.
+      const src = iframe.src
+      const newSrc = src.replace(/theme=[\w]+/, `theme=${theme}`)
+      iframe.src = newSrc
+    }
+  }
+
+  const switchTheme = () => {
+    // light -> dark -> auto -> light -> ...
+    const currentTheme = document.documentElement.getAttribute('data-theme')
+    let newTheme;
+    switch (currentTheme) {
+      case 'light':
+        newTheme = 'dark'
+        break
+      case 'dark':
+        newTheme = 'auto'
+        break
+      default:
+        newTheme = 'light'
+    }
+    applyTheme(newTheme)
+    window.localStorage.setItem('Stellar.theme', newTheme)
+    utils.dark.mode = newTheme === 'auto' ? (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : newTheme;
+    utils.dark.method.toggle.start();
+
+    const messages = {
+      light: `切换到浅色模式`,
+      dark: `切换到深色模式`,
+      auto: `切换到跟随系统配色`,
+    }
+    hud?.toast?.(messages[newTheme])
+  }
+
+  (() => {
+    // Apply user's preferred theme, if any.
+    const theme = window.localStorage.getItem('Stellar.theme')
+    if (theme !== null) {
+      applyTheme(theme)
+    } else {
+      utils.dark.mode = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    }
+    utils.dark.method.toggle.start();
+  })()
+</script>
+
+
+<!-- optional -->
+
+
+
+<script defer>
+  const initServices = () => {
+    // 用于存储需要清理的资源
+    let timers = [];
+    
+    ctx.services = Object.assign({}, JSON.parse(`{"mdrender":{"js":"/js/services/mdrender.js"},"siteinfo":{"js":"/js/services/siteinfo.js","api":null},"ghinfo":{"js":"/js/services/ghinfo.js"},"rating":{"js":"/js/services/rating.js","api":"https://star-vote.xaox.cc/api/rating"},"vote":{"js":"/js/services/vote.js","api":"https://star-vote.xaox.cc/api/vote"},"sites":{"js":"/js/services/sites.js"},"friends":{"js":"/js/services/friends.js"},"friends_and_posts":{"js":"/js/services/friends_and_posts.js"},"timeline":{"js":"/js/services/timeline.js"},"fcircle":{"js":"/js/services/fcircle.js"},"weibo":{"js":"/js/services/weibo.js"},"memos":{"js":"/js/services/memos.js"},"voice":{"js":"/js/plugins/voice.js"},"video":{"js":"/js/plugins/video.js"},"download-file":{"js":"/js/plugins/download-file.js"},"twikoo":{"js":"/js/services/twikoo_latest_comment.js"},"waline":{"js":"/js/services/waline_latest_comment.js"},"artalk":{"js":"/js/services/artalk_latest_comment.js"},"giscus":{"js":"/js/services/giscus_latest_comment.js"},"contributors":{"edit_this_page":{"_posts/":null,"wiki/stellar/":"https://github.com/xaoxuu/hexo-theme-stellar-docs/blob/main/"},"js":"/js/services/contributors.js"},"rss":{"js":"/js/services/rss.js"}}`));
+    for (let id of Object.keys(ctx.services)) {
+      const js = ctx.services[id].js;
+      if (id == 'siteinfo') {
+        const cardlinks = document.querySelectorAll('a.link-card[cardlink]');
+        if (cardlinks?.length > 0) {
+          utils.js(js, { defer: true }).then(function () {
+            setCardLink(cardlinks);
+          });
+        }
+      } else if (id == 'ghinfo') {
+        const els = document.querySelectorAll('.ds-ghinfo');
+        if (els.length > 0) {
+          utils.js(js, { defer: true });
+        }
+      } else if (id == 'voice') {
+        const voiceAudios = document.querySelectorAll('.voice>audio');
+        if (voiceAudios?.length > 0) {
+          utils.js(js, { defer: true }).then(function () {
+            createVoiceDom(voiceAudios);
+          });
+        }
+      } else if (id == 'video') {
+        const videos = document.querySelectorAll('.video>video');
+        if (videos?.length > 0) {
+          utils.js(js, { defer: true }).then(function () {
+            videoEvents(videos);
+          });
+        }
+      } else if (id == 'download-file') {
+        const files = document.querySelectorAll('.chat-file');
+        if (files?.length > 0) {
+          utils.js(js, { defer: true }).then(function () {
+            downloadFileEvent(files);
+          });
+        }
+      } else {
+        const els = document.getElementsByClassName(`ds-${id}`);
+        if (els?.length > 0) {
+          if (id == 'timeline' || id == 'memos' || id == 'marked' || id == 'mdrender') {
+            utils.js(deps.marked).then(function () {
+              utils.js(js, { defer: true });
+            });
+          } else {
+            utils.js(js, { defer: true });
+          }
+        }
+      }
+    }
+
+    // search
+    if (ctx.search && typeof searchFunc === 'function') {
+      const inputArea = document.querySelector("input#search-input");
+      if (inputArea && !inputArea._searchInitialized) {
+        const path = ctx.search.path.startsWith('/') ? ctx.root + ctx.search.path.substring(1) : ctx.root + ctx.search.path;
+        const filter = inputArea.getAttribute('data-filter') || '';
+        searchFunc(path, filter, 'search-wrapper', 'search-input', 'search-result');
+        // 标记为已初始化，防止重复绑定
+        inputArea._searchInitialized = true;
+      }
+    }
+
+    // chat iphone time
+    let phoneTimes = document.querySelectorAll('.chat .status-bar .time');
+    let firstAdjustInterval = null;
+    let mainInterval = null;
+
+    if (phoneTimes.length > 0) {
+      NowTime();
+      const date = new Date();
+      const sec = date.getSeconds();
+      firstAdjustInterval = setInterval(firstAdjustTime, 1000 * (60 - sec));
+      timers.push(firstAdjustInterval);
+
+      function firstAdjustTime() {
+        NowTime();
+        if (firstAdjustInterval) {
+          clearInterval(firstAdjustInterval);
+          firstAdjustInterval = null;
+        }
+        mainInterval = setInterval(NowTime, 1000 * 60);
+        timers.push(mainInterval);
+      }
+
+      function NowTime() {
+        for (let i = 0; i < phoneTimes.length; ++i) {
+          const timeSpan = phoneTimes[i];
+          const date = new Date();
+          const hour = date.getHours();
+          const min = date.getMinutes();
+          timeSpan.innerHTML = check(hour) + ":" + check(min);
+        }
+      };
+
+      function check(val) {
+        if (val < 10) {
+          return ("0" + val);
+        }
+        return (val);
+      }
+    }
+
+    // chat quote - 存储事件监听器以便清理
+    const quoteClickHandlers = new Map();
+    const chat_quote_obverser = new IntersectionObserver((entries, observer) => {
+      entries.filter((entry) => { return entry.isIntersecting }).sort((a, b) => a.intersectionRect.y !== b.intersectionRect.y ? a.intersectionRect.y - b.intersectionRect.y : a.intersectionRect.x - b.intersectionRect.x).forEach((entry, index) => {
+          observer.unobserve(entry.target);
+          setTimeout(() => {
+            entry.target.classList.add('quote-blink');
+            setTimeout(() => {
+              entry.target.classList.remove('quote-blink');
+            }, 1000);
+          }, Math.max(100, 16) * (index + 1));
+        });
+    });
+
+    var chatQuotes = document.querySelectorAll(".chat .talk .quote");
+    chatQuotes.forEach((quote) => {
+      const handler = function () {
+        var chatCellDom = document.getElementById("quote-" + quote.getAttribute("quotedCellTag"));
+        if (chatCellDom) {
+          var chatDiv = chatCellDom.parentElement;
+          var mid = chatDiv.clientHeight / 2;
+          var offsetTop = chatCellDom.offsetTop;
+          if (offsetTop > mid - chatCellDom.clientHeight / 2) {
+            chatDiv.scrollTo({
+              top: chatCellDom.offsetTop - mid + chatCellDom.clientHeight / 2,
+              behavior: "smooth"
+            });
+          } else {
+            chatDiv.scrollTo({
+              top: 0,
+              behavior: "smooth"
+            });
+          }
+          chat_quote_obverser.observe(chatCellDom);
+        }
+      };
+      quote.addEventListener('click', handler);
+      quoteClickHandlers.set(quote, handler); // 保存处理器引用
+    });
+
+    // 返回清理函数，用于清理定时器和观察器
+    return () => {
+      // 清理所有定时器（包括可能未完成的 firstAdjustInterval）
+      timers.forEach(timer => {
+        if (timer) clearInterval(timer);
+      });
+      timers = [];
+      if (firstAdjustInterval) {
+        clearInterval(firstAdjustInterval);
+        firstAdjustInterval = null;
+      }
+      if (mainInterval) {
+        clearInterval(mainInterval);
+        mainInterval = null;
+      }
+      
+      // 断开观察器
+      if (chat_quote_obverser) {
+        chat_quote_obverser.disconnect();
+      }
+      
+      // 移除所有 click 事件监听器
+      quoteClickHandlers.forEach((handler, quote) => {
+        quote.removeEventListener('click', handler);
+      });
+      quoteClickHandlers.clear();
+    };
+  };
+
+  utils.initPlugin(initServices, 'services');
+</script>
+
+
+<script>
+  window.addEventListener('DOMContentLoaded', (event) => {
+    ctx.search = {
+      path: `/search.json`,
+    }
+    utils.js('/js/search/local-search.js', { defer: true });
+  });
+</script><script>
+  window.FPConfig = {
+    delay: 0,
+    ignoreKeywords: [],
+    maxRPS: 5,
+    hoverDelay: 25
+  };
+</script>
+<script defer src="https://gcore.jsdelivr.net/npm/flying-pages@2/flying-pages.min.js"></script><script>
+  ctx.fancybox = {
+    mode: `auto`,
+    selector: `.timenode p>img`,
+    css: `https://gcore.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css`,
+    js: `https://gcore.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js`
+  };
+  // auto=按需：页面存在可弹窗图片才加载；global=全局：所有页面加载
+  const isGlobal = ctx.fancybox.mode === 'global';
+  // 评论区图片（artalk/twikoo/waline）显示较小，自动支持放大
+  var selector = '[data-fancybox]:not(.error), .with-fancybox img:not([atk-emoticon]):not([class*="emo"])';
+  if (ctx.fancybox.selector) {
+    selector += `, ${ctx.fancybox.selector}`
+  }
+  var needFancybox = isGlobal;
+  if (!needFancybox) {
+    needFancybox = document.querySelectorAll(selector).length !== 0;
+    if (!needFancybox) {
+      // 图片型评论系统容器：评论区图片小图需要 fancybox
+      const withFancybox = document.getElementsByClassName('with-fancybox');
+      if (withFancybox != undefined && withFancybox.length > 0) {
+        needFancybox = true;
+      }
+    }
+    if (!needFancybox) {
+      // 动态数据服务：memos 渲染的图片需要 fancybox
+      const memos = document.getElementsByClassName('ds-memos');
+      if (memos != undefined && memos.length > 0) {
+        needFancybox = true;
+      }
+    }
+  }
+  if (needFancybox) {
+    utils.css(ctx.fancybox.css);
+    utils.js(ctx.fancybox.js, { defer: true }).then(function () {
+      if (isGlobal) {
+        // 全局模式：正文所有非内联图片均可弹窗
+        selector += ', .md-text img:not(.inline):not([atk-emoticon])';
+      }
+      Fancybox.bind(selector, {
+        hideScrollbar: false,
+        Thumbs: {
+          autoStart: false,
+        },
+        caption: (fancybox, slide) => {
+          return slide.triggerEl.alt || slide.triggerEl.dataset.caption || null
+        }
+      });
+    })
+  }
+</script>
+<script>
+  utils.initPlugin(() => {
+    const swiper_api = document.getElementById('swiper-api');
+    if (swiper_api != undefined) {
+      utils.css(`https://unpkg.com/swiper@10.3/swiper-bundle.min.css`);
+      utils.js(`https://unpkg.com/swiper@10.3/swiper-bundle.min.js`, { defer: true }).then(function () {
+        const effect = swiper_api.getAttribute('effect') || '';
+        var swiper = new Swiper('.swiper#swiper-api', {
+          slidesPerView: 'auto',
+          spaceBetween: 8,
+          centeredSlides: true,
+          effect: effect,
+          rewind: true,
+          pagination: {
+            el: '.swiper-pagination',
+            clickable: true,
+          },
+          navigation: {
+            nextEl: '.swiper-button-next',
+            prevEl: '.swiper-button-prev',
+          },
+        });
+      })
+    }
+  }, 'swiper');
+</script>
+<script>
+  utils.initPlugin(() => {
+    const els = Array.prototype.slice.call(document.querySelectorAll('.slide-up'));
+    if (els.length === 0) return;
+
+    // 吸顶/固定定位容器内的元素始终在视口内（或由容器控制显隐），
+    // 但 ScrollReveal 按文档坐标判断可见性，会误判这类元素为不可见，
+    // 导致带锚点/恢复滚动位置打开页面时组件一直不显示。
+    // 解决方式：以最近的吸顶/固定祖先作为该组元素的容器，
+    // 使可见性判断恒成立，入场动画保留且不再依赖主文档滚动。
+    const findPinnedContainer = (el) => {
+      let node = el;
+      while (node && node.nodeType === 1) {
+        const pos = window.getComputedStyle(node).position;
+        if (pos === 'sticky' || pos === 'fixed') return node;
+        node = node.parentElement;
+      }
+      return null;
+    };
+
+    // 最近的滚动容器（overflow-y: auto/scroll）
+    // 吸顶容器内可能存在内部滚动容器（如侧栏 .widgets），
+    // 若直接用吸顶容器做 reveal 容器，折叠区下方的元素永远不会进入视口，导致一直不显示。
+    const findScrollContainer = (el) => {
+      let node = el.parentElement;
+      while (node && node.nodeType === 1) {
+        const oy = window.getComputedStyle(node).overflowY;
+        if (oy === 'auto' || oy === 'scroll') return node;
+        node = node.parentElement;
+      }
+      return null;
+    };
+
+    const pinnedGroups = new Map(); // 容器 -> 元素列表
+    const targets = [];
+    els.forEach((el) => {
+      const pinned = findPinnedContainer(el);
+      if (pinned) {
+        // 优先使用最近的滚动容器，其次才用吸顶容器
+        const container = findScrollContainer(el) || pinned;
+        const group = pinnedGroups.get(container) || [];
+        group.push(el);
+        pinnedGroups.set(container, group);
+      } else {
+        targets.push(el);
+      }
+    });
+    if (pinnedGroups.size === 0 && targets.length === 0) return;
+
+    // 加载/初始化失败时兜底显示内容，避免整页空白
+    let fallbackApplied = false;
+    const revealFallback = () => {
+      if (fallbackApplied) return;
+      fallbackApplied = true;
+      document.documentElement.classList.add('sr-fallback');
+    };
+
+    const slideUp = {
+      distance: `8px`,
+      duration: `1000`,
+      interval: `100`,
+      scale: `1`,
+      opacity: 0,
+      easing: "ease-out"
+    };
+
+    // 看门狗：CDN 长时间无响应时强制显示内容
+    const watchdog = setTimeout(() => revealFallback(), 3000);
+
+    utils.js(`https://gcore.jsdelivr.net/npm/scrollreveal@4.0/dist/scrollreveal.min.js`, { defer: true })
+      .then(() => {
+        if (fallbackApplied) return;
+        if (typeof ScrollReveal !== 'function') {
+          revealFallback();
+          return;
+        }
+        try {
+          const sr = ScrollReveal();
+          if (targets.length > 0) {
+            sr.reveal(targets, { ...slideUp });
+          }
+          pinnedGroups.forEach((group, container) => {
+            sr.reveal(group, { ...slideUp, container: container });
+          });
+          clearTimeout(watchdog);
+        } catch (err) {
+          console.error('[Plugin scrollreveal] 初始化失败:', err);
+          revealFallback();
+        }
+      })
+      .catch((err) => {
+        console.error('[Plugin scrollreveal] 加载失败:', err);
+        revealFallback();
+      });
+  }, 'scrollreveal');
+</script>
+<script>
+  utils.initPlugin(() => {
+    const codeElements = document.querySelectorAll('.code');
+    if (codeElements.length > 0) {
+      ctx.copycode = {
+        default_text: `Copy`,
+        success_text: `Copied`,
+        toast: `复制成功`,
+      };
+      utils.js('/js/plugins/copycode.js', { defer: true }).then(() => {
+        if (typeof createCopyButtons === 'function') {
+          createCopyButtons(codeElements);
+        }
+      });
+    }
+  }, 'copycode');
+</script>
+
+
+<!-- inject -->
+
+</div></body></html>
